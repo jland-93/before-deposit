@@ -3,6 +3,7 @@
 AI가 추천한 코인 거래소가 금융정보분석원 신고 명부에 있는지 대조하는 휴대폰 웹 화면입니다.
 
 - 서비스: https://jland-93.github.io/before-deposit/
+- 시연 영상: https://youtu.be/WyHtUsU-ELM
 - GenRank.com 개발·영상 공모전 2027 개발 트랙 출품작입니다.
 
 ## 누가 언제 여는가
@@ -57,6 +58,31 @@ python -m http.server 8000 --directory site
 - `scripts/fetch.py` 는 받은 응답을 `data/genrank/{주}/` 에 저장하고, 이미 받은 주는 다시 부르지 않습니다. 한도에 걸리면 `Retry-After` 만큼 기다렸다 다시 부릅니다.
 - `scripts/build.py` 는 저장된 응답과 명부로 `site/` 에 정적 HTML 을 만듭니다. 화면 내용이 첫 HTML 에 모두 들어 있고, 질문과 거래소마다 주소, 제목, 설명, 미리보기 그림이 따로 있습니다.
 - GitHub Actions 가 한국 시간 월요일 아침마다 새 주 결과를 받아 다시 빌드하고 배포합니다.
+
+## 받지 못했을 때와 결과가 없을 때
+
+| 상황 | 화면에서 보이는 것 | 코드 |
+|---|---|---|
+| GenRank.com API 가 오류를 내거나 응답이 늦어 새 주를 받지 못함 | 모든 화면 위에 "새 결과를 받지 못했습니다. 마지막으로 받은 주의 결과를 보여 줍니다" 안내가 뜨고, 저장해 둔 마지막 주로 빌드합니다 | `scripts/fetch.py` 의 `main()` 이 `data/genrank/status.json` 에 실패를 적고, `scripts/build.py` 의 `notice()` 가 읽습니다 |
+| 한도(429)에 걸림 | `Retry-After` 만큼 기다려 세 번까지 다시 부릅니다. 그래도 안 되면 위와 같이 처리합니다 | `scripts/fetch.py` 의 `get()` |
+| 새 주 측정이 10일 넘게 올라오지 않음 | "며칠 전 측정인 결과를 보여 줍니다" 안내 | `notice()` |
+| 어떤 AI 의 답에 거래소가 없음 | 그 AI 칸에 "이번 주에는 이 AI의 답에서 거래소 이름을 찾지 못했습니다" | `answers_block()` |
+| 아직 아무 거래소도 고르지 않음 | "아직 고른 곳이 없습니다" | `picker()` |
+| 찾는 이름이 명부와 AI 답 어디에도 없음 | 없는 이름이라고 알리고 명부 원문 링크를 줍니다 | `picker()` 의 검색 |
+| 자바스크립트가 꺼져 있음 | 대조 기능이 멈췄다는 안내. 질문별·거래소별 화면은 정적 HTML 이라 그대로 보입니다 | `picker()` 의 `noscript` |
+| 없는 주소 | `404.html` 에서 첫 화면으로 안내 | `main()` |
+
+## 주간 갱신과 지난주 비교
+
+`.github/workflows/pages.yml` 의 `schedule: cron: "0 21 * * 0"`(한국 시간 월요일 06시)이 `scripts/fetch.py` 를 돌려 최근 4주 결과를 `data/genrank/{주}/` 에 저장하고 커밋한 뒤 다시 빌드해 배포합니다. 이미 받은 주는 다시 부르지 않습니다. 첫 화면의 「지난주와 달라진 것」은 저장된 주끼리 견줘 새로 나온 거래소, 빠진 거래소, 명부에서 확인되지 않은 횟수의 변화를 적습니다(`history_block()`).
+
+## 페이지별 제목과 미리보기
+
+`scripts/build.py` 의 `page()` 가 화면마다 `title`, `meta description`, `canonical`, `og:image` 를 따로 씁니다. 미리보기 그림은 `og()` 가 화면별로 `site/og/` 에 만듭니다(첫 화면 1장, 질문 4장, 거래소 23장). `build_question()` 과 `build_entity()` 가 질문과 거래소마다 주소를 만들고 `sitemap.xml` 에 모두 넣습니다.
+
+## 휴대폰 화면
+
+휴대폰에서 먼저 쓰도록 만들었습니다. 한 줄 본문 폭, 손가락으로 누르는 선택 칸, 좁은 화면에서 AI 이름과 추천 목록을 위아래로 쌓는 배치(`@media (max-width:560px)`)를 `build.py` 의 `CSS` 에 두었습니다.
 
 ## 주소
 

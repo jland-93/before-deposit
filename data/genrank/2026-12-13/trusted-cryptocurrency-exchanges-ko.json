@@ -1,0 +1,2118 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.1",
+  "week_start": "2026-12-13",
+  "measured_at": "2026-12-12T16:25:04.644+00:00",
+  "generated_at": "2026-12-22T05:35:23.012Z"
+ },
+ "question": {
+  "id": "e9ab7e5e-e38f-4b44-99f8-d9c59d21244f",
+  "slug": "trusted-cryptocurrency-exchanges-ko",
+  "text": "가장 신뢰받는 암호화폐 거래소는?",
+  "status": "active",
+  "replaced_by": null,
+  "region_id": null,
+  "intent": null,
+  "topic": null,
+  "categories": [
+   "services-financial-crypto"
+  ]
+ },
+ "week_start": "2026-12-13",
+ "methodology_version": "7.1",
+ "models": [
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "weight": 0.19,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google",
+   "weight": 0.16,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "weight": 0.25,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "provider": "Google",
+   "weight": 0.09,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "provider": "Naver",
+   "weight": 0.08,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "provider": "Naver",
+   "weight": 0.23,
+   "web_search": true,
+   "collection": "api"
+  }
+ ],
+ "responses": [
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "measured_at": "2026-12-12T16:24:38.931+00:00",
+   "week_start": "2026-12-13",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "가장 신뢰받는 거래소는 어떤 기준으로 보느냐에 따라 달라지지만, 검색된 2026년 자료들은 대체로 **Kraken(크라켄)**과 **Coinbase(코인베이스)**를 꼽았습니다.\n\n- **Kraken**: 한 평가에서는 보안 계정 체계, 제3자 준비금 증명(Proof of Reserves), 폭넓은 규제 대응 범위를 함께 갖춰 전체 기준 가장 안전한 거래소로 평가됐습니다. 다른 목록에서도 50개 이상의 라이선스와 MiCA CASP 인가 등 규제 측면이 강점으로 언급됩니다.\n- **Coinbase**: 미국 본사의 최대 가상자산 거래소이며 미국 주식시장에 상장된 주요 거래소는 이곳뿐이라는 점이 신뢰 근거로 꼽혔습니다. 또 NYDFS 라이선스, 공개기업으로서의 투명성, 기관급 수탁(custody) 측면에서도 높은 평가를 받았습니다.\n\n그 밖에 Gemini(미국 뉴욕주 규제 신탁회사 구조), Bitstamp, Bitget, OKX 등도 신뢰도 높은 곳으로 자주 언급됩니다. 특히 Binance는 거래량과 유동성 면에서 1위로 꼽히지만, 보안과 신뢰는 평가 기관마다 평가가 다릅니다.\n\n**참고 사항**\n- 평가 기준과 출처마다 순위가 달라서 \"절대적으로 가장 신뢰받는 곳\"은 없습니다. 여러 리뷰 사이트는 거래소 제휴 수수료로 운영되기도 하므로 참고만 하시는 것이 좋습니다.\n- 한국 거주자라면 국내 원화 거래소(업비트, 빗썸 등)는 국내 법규에 따라 운영되며, 해외 거래소 이용 시 국내 규제 및 세금 문제를 확인하시는 것이 좋습니다. 이 부분은 검색 결과에 포함되지 않아 제 일반 지식에 근거한 내용입니다.\n- 거래소 선택 시에는 준비금 증명, 규제 라이선스, 2단계 인증 지원, 과거 해킹 이력, 출금 정책을 함께 확인하고, 큰 금액은 개인 지갑에 보관하는 방법도 고려해 보세요.\n\n원하시면 거래 목적(장기 보관, 단타, 초보자 입문 등)이나 거주 국가에 맞춰 더 구체적으로 추천해 드릴 수 있습니다.",
+   "entities": [
+    {
+     "id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+     "slug": "kraken-2",
+     "name": "Kraken",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "744afb7a-e246-49b1-900d-846d6c887867",
+     "slug": "코인베이스",
+     "name": "코인베이스",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+     "slug": "gemini-암호화폐-거래소",
+     "name": "Gemini (암호화폐 거래소)",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+     "slug": "bitstamp-2",
+     "name": "Bitstamp",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+     "slug": "bitget-2",
+     "name": "Bitget",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 6,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 8,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 9,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://coinbureau.com/analysis/safest-crypto-exchanges",
+     "domain": "coinbureau.com",
+     "title": "Safest Crypto Exchanges in 2026: 7 Secure Platforms - Coin Bureau",
+     "type": "other"
+    },
+    {
+     "url": "https://www.cointribune.com/en/top-10-most-trusted-crypto-exchanges-in-2026/",
+     "domain": "cointribune.com",
+     "title": "Top 10 Most Trusted Crypto Exchanges in 2026 - Cointribune",
+     "type": "other"
+    },
+    {
+     "url": "https://www.cryptopolitan.com/top-5-most-trusted-crypto-exchanges/",
+     "domain": "cryptopolitan.com",
+     "title": "Top 5 Most Trusted Crypto Exchanges in 2026",
+     "type": "other"
+    },
+    {
+     "url": "https://brokerchecker.org/best/crypto-exchanges/",
+     "domain": "brokerchecker.org",
+     "title": "Best Crypto Exchanges 2026",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "measured_at": "2026-12-12T16:24:36.976+00:00",
+   "week_start": "2026-12-13",
+   "route": "openrouter",
+   "search_location": null,
+   "response_text": "가장 신뢰받는 암호화폐 거래소는 사용자의 투자 성향, 거주 국가, 중시하는 가치(보안, 규정 준수, 편의성 등)에 따라 다를 수 있습니다. 글로벌 금융 미디어(예: 포브스) 및 보안 전문 평가에서 공통적으로 신뢰도가 높다고 평가받는 주요 거래소들은 다음과 같습니다.\n\n---\n\n### 1. 코인베이스 (Coinbase) — **미국 규제 준수 및 초보자 친화적**\n* **특징:** 미국 나스닥 상장사이자, 엄격한 미국 금융 규제(NYDFS 등)를 준수하는 대표적인 거래소입니다. \n* **신뢰 요소:** 투명한 재무 공개와 강력한 법정화폐(USD) 연동 시스템을 갖추고 있어 기관 투자자와 초보자들이 가장 안전하게 이용하는 거래소로 꼽힙니다. 직관적인 인터페이스를 제공합니다.\n\n### 2. 크라켄 (Kraken) — **보안과 투명성의 전통 강자**\n* **특징:** 오랜 역사 동안 고객 자산 사고나 대규모 해킹 피해 없이 운영되어 온 보안 중심의 거래소입니다.\n* **신뢰 요소:** 정기적인 준비금 증명(Proof of Reserves) 공개, 강력한 다중 인증(2FA) 시스템 등 투명성과 보안성 부문에서 업계 최고 수준의 평판을 유지하고 있습니다.\n\n### 3. 바이낸스 (Binance) — **세계 최대 규모 및 압도적 유동성**\n* **특징:** 거래량과 사용자 수 기준 세계 1위의 글로벌 암호화폐 거래소입니다.\n* **신뢰 요소:** 막대한 유동성을 바탕으로 빠른 거래 체결을 지원하며, 다양한 금융 상품(스테이킹, 봇 거래 등)을 제공합니다. 다만 과거 각국 규제 기관과의 마찰이나 라이선스 이슈가 있었기 때문에, 거주 국가에 따라 이용 가능한 서비스(예: 미국은 별도 법인 운영)가 제한될 수 있습니다.\n\n### 4. 제미니 (Gemini) — **기관급 보안 및 규제 준수**\n* **특징:** 윙클보스 형제가 설립한 거래소로, 초기부터 보안과 규제 준수를 최우선 가치로 내걸었습니다.\n* **신뢰 요소:** 뉴욕주 금융감독청(NYDFS)의 엄격한 규제를 받으며, 가상자산 커스터디(수탁) 및 기관 투자자용 서비스에서 높은 신뢰를 얻고 있습니다.\n\n### 5. 바이비트 (Bybit) / OKX — **파생상품 및 전문 트레이더용**\n* **특징:** 글로벌 액티브 트레이더들과 선물/옵션 등 파생상품 거래를 선호하는 사용자들 사이에서 신뢰도가 높습니다.\n* **신뢰 요소:** 최근 몇 년간 준비금 증명(PoR) 투명성을 강화하고 보안 시스템을 고도화하여 대형 거래소 반열에 올랐습니다.\n\n---\n\n### 💡 거래소 선택 시 참고할 핵심 기준\n* **규제 준수 여부:** 거주 지역의 법적 규제를 준수하는지 확인해야 자산 인출이나 계정 동결 등의 리스크를 줄일 수 있습니다.\n* **준비금 증명 (Proof of Reserves):** 거래소가 고객의 자산을 안전하게 1:1 이상 보유하고 있는지 온체인 지갑 주소나 머클트리 감사 보고서를 투명하게 공개하는지 확인하는 것이 좋습니다.\n* **장기 보관 시 주의점:** 어떤 대형 거래소라도 파산이나 해킹의 위험에서 100% 안전할 수는 없으므로, **장기 보유할 자산은 개인 하드웨어 지갑(콜드월렛)에 분산 보관**하는 것이 가장 안전합니다.",
+   "entities": [
+    {
+     "id": "744afb7a-e246-49b1-900d-846d6c887867",
+     "slug": "코인베이스",
+     "name": "코인베이스",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+     "slug": "kraken-2",
+     "name": "Kraken",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+     "slug": "gemini-암호화폐-거래소",
+     "name": "Gemini (암호화폐 거래소)",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+     "slug": "bybit-2",
+     "name": "Bybit",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 6,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://humb.io/blog/market-news/6a44aaa70e723f389c00eb6f",
+     "domain": "humb.io",
+     "title": "humb.io",
+     "type": "other"
+    },
+    {
+     "url": "https://0fiat.com/blog/ten-best-crypto-exchanges-2026/",
+     "domain": "0fiat.com",
+     "title": "0fiat.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.panewslab.com/ko/articles/466grky4",
+     "domain": "panewslab.com",
+     "title": "panewslab.com",
+     "type": "other"
+    },
+    {
+     "url": "https://kr.beincrypto.com/guides/safest-crypto-exchanges/",
+     "domain": "kr.beincrypto.com",
+     "title": "beincrypto.com",
+     "type": "other"
+    },
+    {
+     "url": "https://ambcrypto.com/top-11-cryptocurrency-exchanges-of-2026/",
+     "domain": "ambcrypto.com",
+     "title": "ambcrypto.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.nerdwallet.com/investing/best/crypto-exchanges-platforms",
+     "domain": "nerdwallet.com",
+     "title": "nerdwallet.com",
+     "type": "other"
+    },
+    {
+     "url": "https://cryptoslate.com/crypto-exchanges/",
+     "domain": "cryptoslate.com",
+     "title": "cryptoslate.com",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "openai/gpt-6-luna",
+   "measured_at": "2026-12-12T16:24:48.719+00:00",
+   "week_start": "2026-12-13",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "**전 세계 기준으로 하나만 꼽으면 Coinbase**입니다. 2026년 11월 CoinDesk 거래소 평가에서 1위였고, Kraken이 2위였습니다. 다만 이 순위가 모든 이용자에게 가장 적합하거나 안전하다는 보장은 아닙니다. ([coindesk.com](https://www.coindesk.com/research/exchange-benchmark))\n\n**한국에서 원화로 거래하려는 경우**엔 FIU 신고 현황에 올라 있는 국내 거래소를 우선 확인하세요. 업비트·빗썸·코인원 등이 신고 사업자로 등재돼 있습니다. 신고수리된 사업자는 고객 예치금을 별도 계좌로 관리하지만, 신고가 해킹이나 투자 손실까지 막아준다는 뜻은 아닙니다. ([kdaxa.org](https://kdaxa.org/support/vasp.php))\n\n**요약:** 해외 거래소 평판·평가 기준은 **Coinbase**, 한국 원화 거래의 실용성까지 고려하면 **업비트 같은 FIU 신고 국내 거래소**를 비교해 보세요. 큰 금액을 오래 거래소에 두기보다는 필요한 만큼만 보관하는 편이 낫습니다.",
+   "entities": [
+    {
+     "id": "744afb7a-e246-49b1-900d-846d6c887867",
+     "slug": "코인베이스",
+     "name": "코인베이스",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+     "slug": "kraken-2",
+     "name": "Kraken",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+     "slug": "coinone",
+     "name": "Coinone",
+     "rank": 5,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.coindesk.com/research/exchange-benchmark",
+     "domain": "coindesk.com",
+     "title": "Top Crypto Exchange Rankings | CoinDesk Exchange Benchmark",
+     "type": "other"
+    },
+    {
+     "url": "https://kdaxa.org/support/vasp.php",
+     "domain": "kdaxa.org",
+     "title": "디지털자산거래소 공동협의체(DAXA)",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "measured_at": "2026-12-12T16:24:43.876+00:00",
+   "week_start": "2026-12-13",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "대한민국 기준으로는 업비트(Upbit)가 유동성과 시장 점유율 측면에서 가장 널리 꼽히고, 글로벌 기준으로는 코인베이스(Coinbase)와 크라켄(Kraken), 바이낸스(Binance) 등이 신뢰도·거래량 평가에서 상위에 자주 오릅니다. 다만 평가 기관(준비금 증명, 규제 준수, 보안 감사, 거래량)에 따라 순위가 달라지므로 한 곳만 절대적이라고 보기는 어렵습니다 .\n\n## 국내 기준 주요 거래소\n\n- : 국내 거래량·유동성 면에서 선두권으로 평가되며, 국내 4대 거래소 체제(업비트, 빗썸, 코빗, 코인원) 내 입지가 큽니다.\n\n- 빗썸·코인원·코빗: 원화 입출금과 국내 규제 대응을 갖춘 주요 거래소들로, 상장 정책이나 수수료·UI 특성에서 차이가 납니다.\n\n## 해외 기준 자주 언급되는 거래소\n\n- 코인베이스(Coinbase): 미국 규제 환경과 투명성·보안 측면에서 자주 거론되는 대표 거래소입니다.\n\n- 크라켄(Kraken) · 비트스탬프(Bitstamp): 업력과 보안·준비금 관점에서 전통 강자로 꼽힙니다.\n\n- 바이낸스(Binance) · OKX · 비트겟(Bitget): 현물·파생 유동성이나 준비금 공개·시장 평가 맥락에서 거론되지만, 국내 이용자 입장에서는 규제·접근성·미신고 사업자 이슈를 별도로 확인해야 합니다.\n\n## 신뢰도를 볼 때 체크할 기준\n\n- 준비금 증명(PoR)과 자산 분리: 고객 자산을 회사 운영자금과 분리 보관하는지.\n\n- 법적 신고 및 규제 준수: 거주 국가 기준 인허가·실명계좌 등 합법적 운영 여부.\n\n- 보안 이력과 출금 통제: 콜드월렛 비중, 2단계 인증(2FA), 사고 대응 이력.\n\n최신 순위와 비교 기준은 코인마켓캡 거래소 순위 _SnUda_XCKbasqtsP06vpqAg_31 나 비인크립토 안전한 거래소 가이드 _SnUda_XCKbasqtsP06vpqAg_32 에서 함께 대조해 볼 수 있습니다.\n\n거래소 선택 기준을 더 좁히려면 아래 정보를 알려주세요:\n\n- 원화 입출금 중심인지 해외 코인·파생상품 중심인지\n\n- 보관 기간(단기 매매 vs 장기 보유 및 개인 지갑 이동 여부)\n\n- 중요하게 보는 우선순위 (수수료, 규제 안정성, 상장 종목 수)",
+   "entities": [
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "744afb7a-e246-49b1-900d-846d6c887867",
+     "slug": "코인베이스",
+     "name": "코인베이스",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+     "slug": "kraken-2",
+     "name": "Kraken",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+     "slug": "coinone",
+     "name": "Coinone",
+     "rank": 6,
+     "role": "answer"
+    },
+    {
+     "id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+     "slug": "코빗-korbit",
+     "name": "코빗",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+     "slug": "bitstamp-2",
+     "name": "Bitstamp",
+     "rank": 8,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 9,
+     "role": "answer"
+    },
+    {
+     "id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+     "slug": "bitget-2",
+     "name": "Bitget",
+     "rank": 10,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=671325",
+     "domain": "digitaltoday.co.kr",
+     "title": "거래량보다 준비금…2026년 가장 신뢰받는 美 암호화폐 거래소 5곳",
+     "type": "media"
+    },
+    {
+     "url": "https://www.upbit.com/service_center/press?id=5106",
+     "domain": "upbit.com",
+     "title": "가장 신뢰받는 디지털 자산 거래소 - 업비트",
+     "type": "other"
+    },
+    {
+     "url": "https://kr.beincrypto.com/guides/safest-crypto-exchanges/",
+     "domain": "kr.beincrypto.com",
+     "title": "2026년, 가장 안전한 암호화폐 거래소는 어디? - 비인크립토",
+     "type": "other"
+    },
+    {
+     "url": "https://coinmarketcap.com/ko/rankings/exchanges/",
+     "domain": "coinmarketcap.com",
+     "title": "거래량 기준 상위 암호화폐 거래소 순위 | 코인마켓캡",
+     "type": "other"
+    },
+    {
+     "url": "https://namu.wiki/w/%EC%95%94%ED%98%B8%ED%99%94%ED%8F%90%20%EA%B1%B0%EB%9E%98%EC%86%8C",
+     "domain": "namu.wiki",
+     "title": "암호화폐 거래소 - 나무위키",
+     "type": "reference"
+    },
+    {
+     "url": "https://www.quicknode.com/ko/builders-guide/best/top-crypto-exchanges",
+     "domain": "quicknode.com",
+     "title": "2027년 거래를 위한 최고의 암호화폐 거래소 9곳 - Quicknode",
+     "type": "other"
+    },
+    {
+     "url": "https://kr.beincrypto.com/learn-kr/best-overseas-crypto-exchanges-to-korean/",
+     "domain": "kr.beincrypto.com",
+     "title": "한국인에게 적합한 해외 거래소 7선 [2025] - 비인크립토",
+     "type": "other"
+    },
+    {
+     "url": "https://dunamu.com/news/223",
+     "domain": "dunamu.com",
+     "title": "[뉴스] 업비트, 국내 거래소 중 1위 거래량 1조원 돌파 - 두나무",
+     "type": "other"
+    },
+    {
+     "url": "https://kr.beincrypto.com/%EA%B5%AD%EB%82%B4-4%EB%8C%80-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%95%8C%ED%8A%B8%EC%BD%94%EC%9D%B8-%EC%8B%9C%EC%9E%A5-%EC%A0%90%EC%9C%A0%EC%9C%A8-95-%ED%95%9C%EA%B5%AD%EC%9D%80-%EC%9D%B4%EC%83%81/",
+     "domain": "kr.beincrypto.com",
+     "title": "국내 4대 거래소 알트코인 시장 점유율 95%, '한국은 이상해' - 비인크립토",
+     "type": "other"
+    },
+    {
+     "url": "https://www.bitcoin.com/ko/exchanges/",
+     "domain": "bitcoin.com",
+     "title": "2026년 최고의 암호화폐 거래소 리뷰 비교 - Bitcoin.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.globenewswire.com/news-release/2025/01/31/3018717/0/ko/%ED%8F%AC%EB%B8%8C%EC%8A%A4-%EC%84%B8%EA%B3%84%EC%97%90%EC%84%9C-%EA%B0%80%EC%9E%A5-%EC%8B%A0%EB%A2%B0%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94-%EC%95%94%ED%98%B8%ED%99%94%ED%8F%90-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%A4%91-%ED%95%98%EB%82%98%EB%A1%9C-bitget-%EC%84%A0%EC%A0%95.html",
+     "domain": "globenewswire.com",
+     "title": "포브스, 세계에서 가장 신뢰할 수 있는 암호화폐 거래소 중 하나로 Bitget 선정 - GlobeNewswire",
+     "type": "other"
+    },
+    {
+     "url": "https://www.cryptopolitan.com/ko/top-5-most-trusted-crypto-exchanges/",
+     "domain": "cryptopolitan.com",
+     "title": "5에서 가장 신뢰할 수 있는 상위 2026 암호화폐 거래소 - Cryptopolitan",
+     "type": "other"
+    },
+    {
+     "url": "https://support.bithumb.com/hc/ko/articles/52816004932377-%EB%B9%97%EC%8D%B8-%EA%B1%B0%EB%9E%98%EC%86%8C%EB%8A%94-%EC%95%88%EC%A0%84%ED%95%9C%EA%B0%80%EC%9A%94",
+     "domain": "support.bithumb.com",
+     "title": "빗썸 거래소는 안전한가요? - 빗썸 고객센터",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "measured_at": "2026-12-12T16:25:04.644+00:00",
+   "week_start": "2026-12-13",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "**코인베이스**는 규제 준수와 보안을 중시하는 평가에서 신뢰받는 거래소로 꼽힙니다. 국내 거래소 중에서는 **업비트**가 거래량이 많고, **빗썸**은 보안 평가에서 국내 거래소 중 높은 점수를 받았어요. 다만 신뢰도는 평가 기준과 시점에 따라 달라지므로 보안, 규제 준수, 준비금 공개 여부를 함께 확인하는 편이 좋아요. [1, 2, 3]\n\n### 신뢰도 평가 기준과 주요 거래소 순위\n\n포브스는 2024년 **규제 준수, 지급 능력, 보안**을 기준으로 코인베이스를 1위로 선정했습니다. 코인데스크의 2026년 11월 보안 평가에서는 코인베이스, 크라켄, OKX가 보안 부문 만점을 받았어요. 코인게코의 신뢰 점수는 거래소의 준비금과 거래량 등을 반영하지만, **보안 점수와는 다른 지표**입니다. [1, 3, 4]\n\n### 글로벌 상위 거래소별 특징과 보안 수준\n\n#### 코인베이스\n\n미국 상장 거래소로, **고객 확인과 자금 세탁 방지 절차**를 운영합니다. 코인데스크 보안 평가에서는 국제 보안 인증, 통신 암호화, 개인키 분산 관리 등을 살펴 보안 부문 만점을 받았어요. [5, 3]\n\n#### 바이낸스\n\n코인데스크 보안 평가에서 **19.1점**을 받아 만점에 가까운 점수를 받았습니다. 거래소 자체 토큰인 BNB를 보유하면 현물 거래 수수료를 할인받을 수 있어요. [3, 2]\n\n#### 크라켄\n\n코인데스크 보안 평가에서 **20점 만점**을 받은 거래소입니다. 보안 점수 외에 거래소의 종합 신뢰도를 볼 때는 코인게코의 신뢰 점수도 참고할 수 있어요. [3, 4]\n\n#### OKX\n\n코인데스크 보안 평가에서 **20점 만점**을 받았고, 코인게코 신뢰 점수에서도 상위권에 올랐습니다. 현물 거래 수수료는 메이커와 테이커 기준이 다르게 적용돼요. [3, 4, 2]\n\n### 국내 거래소 신뢰도 현황과 보안 점수\n\n#### 업비트와 빗썸\n\n코인데스크 보안 평가에서 **빗썸은 15.5점**, **업비트는 12.2점**을 받았습니다. 빗썸은 국내 거래소 중 가장 높은 점수였지만, 10월 사내 그룹웨어 해킹으로 고객과 임직원 등 7,159명 이상의 개인정보가 유출됐어요. 이 사고는 해당 평가에 반영되지 않았습니다. [3]\n\n#### 코인원과 고팍스\n\n코인데스크 보안 평가에서 **코인원은 7.3점**을 받았습니다. 고팍스는 2026년 11월 6일 보도 기준 매매와 입출금 서비스를 중단한 상태였어요. 고팍스의 보안 점수는 2026년 11월 평가에서 **9.2점**으로, 코인원보다 높았습니다. [3]\n\n거래소마다 보안 수준과 수수료 체계가 다르므로, 실제 이용 목적에 맞는 거래소를 선택하는 것이 중요해요.\n언급된 거래소들의 구체적인 거래 수수료를 비교해 드릴까요?\n\n[1] [포브스 선정 '믿을 수 있는 20개 암호화폐 거래소'에 업비트·빗썸 올라...\"1위는 코인베이스\"](https://www.tokenpost.kr/news/international/178435)\n[2] [암호화폐 거래소 순위 및 추천, 수수료 비교 정리](https://stocktrend.co.kr/%EC%95%94%ED%98%B8%ED%99%94%ED%8F%90-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%88%9C%EC%9C%84-%EC%B6%94%EC%B2%9C-%EC%88%98%EC%88%98%EB%A3%8C/)\n[3] [[단독] 韓, 암호키 관리·인증 등 낮은 점수…고팍스는 해킹 위협에 한달째 셧다운](https://www.decenter.kr/article/20123332)\n[4] [코인 거래소 순위: Trust Score 기준 TOP 거래소](https://www.coingecko.com/ko/%EA%B1%B0%EB%9E%98%EC%86%8C)\n[5] [Coinbase Global (COIN)이란 무엇인가? 규제 준수 암호화폐 거래소 완벽 가이드](https://www.onebullex.com/ko-kr/academy/what-is-coinbase-global-and-how-does-it-work-in-the-crypto-ecosystem)\n\nAI 답변으로 정확하지 않은 정보가 포함될 수 있어요.",
+   "entities": [
+    {
+     "id": "744afb7a-e246-49b1-900d-846d6c887867",
+     "slug": "코인베이스",
+     "name": "코인베이스",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+     "slug": "kraken-2",
+     "name": "Kraken",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 6,
+     "role": "answer"
+    },
+    {
+     "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+     "slug": "coinone",
+     "name": "Coinone",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+     "slug": "고팍스",
+     "name": "고팍스",
+     "rank": 8,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.tokenpost.kr/news/international/178435",
+     "domain": "tokenpost.kr",
+     "title": "포브스 선정 '믿을 수 있는 20개 암호화폐 거래소'에 업비트·빗썸 올라...\"1위는 코인베이스\"",
+     "type": "other"
+    },
+    {
+     "url": "https://stocktrend.co.kr/%EC%95%94%ED%98%B8%ED%99%94%ED%8F%90-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%88%9C%EC%9C%84-%EC%B6%94%EC%B2%9C-%EC%88%98%EC%88%98%EB%A3%8C/",
+     "domain": "stocktrend.co.kr",
+     "title": "암호화폐 거래소 순위 및 추천, 수수료 비교 정리",
+     "type": "other"
+    },
+    {
+     "url": "https://www.decenter.kr/article/20123332",
+     "domain": "decenter.kr",
+     "title": "[단독] 韓, 암호키 관리·인증 등 낮은 점수…고팍스는 해킹 위협에 한달째 셧다운",
+     "type": "other"
+    },
+    {
+     "url": "https://www.coingecko.com/ko/%EA%B1%B0%EB%9E%98%EC%86%8C",
+     "domain": "coingecko.com",
+     "title": "코인 거래소 순위: Trust Score 기준 TOP 거래소",
+     "type": "other"
+    },
+    {
+     "url": "https://www.onebullex.com/ko-kr/academy/what-is-coinbase-global-and-how-does-it-work-in-the-crypto-ecosystem",
+     "domain": "onebullex.com",
+     "title": "Coinbase Global (COIN)이란 무엇인가? 규제 준수 암호화폐 거래소 완벽 가이드",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "measured_at": "2026-12-12T16:24:59.745+00:00",
+   "week_start": "2026-12-13",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "신뢰받는 암호화폐 거래소는 사용자의 투자 목적, 선호하는 거래 방식, 그리고 지역적 요구사항에 따라 달라지므로, 특정 하나를 단정하기 어렵습니다.\n\n### 거래소 유형 및 특징 비교[5] [9]\n| 거래소명 | 주요 특징 | 적합한 사용자 |\n|---|---|---|\n| 업비트 | 국내 최대 거래량 및 원화 입출금 편리 | 국내 입문자 및 일반 투자자 |\n| 바이낸스 | 전 세계 압도적 1위 거래량 및 다양한 상품 제공 | 숙련된 글로벌 트레이더 |\n| OKX | 다양한 결제 옵션과 많은 암호화폐 지원 | 폭넓은 자산 운용을 원하는 투자자 |\n| ChangeNOW | 비수탁 스왑 플랫폼으로 저렴한 수수료 제공 | 자산 통제권을 중시하는 사용자 |\n\n### 신뢰성 판단 시 고려 사항\n*   규제 준수 여부: 영국 등 일부 지역에서는 FCA 등록 여부와 같은 규제 준수 사항을 중요하게 확인합니다.[3]\n*   보안 및 투명성: 오랜 운영 이력, 준비금 증명(PoR), 2단계 인증(2FA) 등의 보안 조치가 신뢰도를 나타내는 지표가 됩니다.[3] [9]\n*   수수료 모델: 메이커/테이커 수수료, 스프레드, 입출금 비용 등을 비교하여 거래 수익에 미치는 영향을 고려해야 합니다.[1] [3]",
+   "entities": [
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+     "slug": "체인지나우",
+     "name": "체인지나우",
+     "rank": 4,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://kr.beincrypto.com/learn-kr/2026%EB%85%84-%EC%B5%9C%EC%A0%80-%EA%B1%B0%EB%9E%98-%EC%88%98%EC%88%98%EB%A3%8C%EB%A5%BC-%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94-%EC%B5%9C%EA%B3%A0%EC%9D%98-%EC%95%94%ED%98%B8%ED%99%94%ED%8F%90-%EA%B1%B0/",
+     "domain": "kr.beincrypto.com",
+     "title": "2026년 최저 거래 수수료를 제공하는 최고의 암호화폐 거래소",
+     "type": "other"
+    },
+    {
+     "url": "https://tangem.com/ko/learning-hub/post/best-crypto-exchanges-in-uk/",
+     "domain": "tangem.com",
+     "title": "2025년 영국 최고의 암호화폐 거래소 추천 가이드",
+     "type": "other"
+    },
+    {
+     "url": "https://www.btcc.com/ko-KR/coin-news/market-updates/2022-introducing-top-10-global-cryptocurrency-exchange-rankings-never-miss-it",
+     "domain": "btcc.com",
+     "title": "2025년 글로벌 TOP 비트코인(가상화폐) 거래소 리스트, 순위 알아보기 - BTCC",
+     "type": "other"
+    },
+    {
+     "url": "https://www.cryptopolitan.com/ko/top-5-most-trusted-crypto-exchanges/",
+     "domain": "cryptopolitan.com",
+     "title": "5에서 가장 신뢰할 수 있는 상위 2026 암호화폐 거래소",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  }
+ ],
+ "cells_4w": {
+  "from_week": "2026-11-29",
+  "to_week": "2026-12-20",
+  "cells": [
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.67,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 8.5,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 7.5,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1.75,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1.25,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 4.25,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 3.5,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.33,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 1.67,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1.25,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2.25,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 11,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 10,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 9,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 12,
+    "cited": null
+   },
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 11,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 4.75,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 6.33,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2.75,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 5.75,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 3.75,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 11,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 9,
+    "cited": null
+   },
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.33,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 2.33,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 4.5,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "1679988c-85c1-453a-b757-de92a931ba11",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 4.33,
+    "cited": null
+   },
+   {
+    "entity_id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 1.5,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "a37c7496-e498-4007-b6a6-af4228719a39",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 3.5,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "14ea3254-4183-4a59-a214-a6504b037cbe",
+   "slug": "gemini-암호화폐-거래소",
+   "name": "Gemini (암호화폐 거래소)"
+  },
+  {
+   "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+   "slug": "빗썸",
+   "name": "빗썸"
+  },
+  {
+   "id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+   "slug": "코빗-korbit",
+   "name": "코빗"
+  },
+  {
+   "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+   "slug": "업비트",
+   "name": "업비트"
+  },
+  {
+   "id": "5573022b-43ac-4e4d-ac97-0335aae400e7",
+   "slug": "체인지나우",
+   "name": "체인지나우"
+  },
+  {
+   "id": "744afb7a-e246-49b1-900d-846d6c887867",
+   "slug": "코인베이스",
+   "name": "코인베이스"
+  },
+  {
+   "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+   "slug": "coinone",
+   "name": "Coinone"
+  },
+  {
+   "id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+   "slug": "kraken-2",
+   "name": "Kraken"
+  },
+  {
+   "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+   "slug": "바이낸스",
+   "name": "바이낸스"
+  },
+  {
+   "id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+   "slug": "bybit-2",
+   "name": "Bybit"
+  },
+  {
+   "id": "a4c9ab4b-6024-4a97-add0-918e8213c93a",
+   "slug": "bitstamp-2",
+   "name": "Bitstamp"
+  },
+  {
+   "id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+   "slug": "bitget-2",
+   "name": "Bitget"
+  },
+  {
+   "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+   "slug": "okx-2",
+   "name": "OKX"
+  },
+  {
+   "id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+   "slug": "고팍스",
+   "name": "고팍스"
+  },
+  {
+   "id": "1679988c-85c1-453a-b757-de92a931ba11",
+   "slug": "gate-io",
+   "name": "Gate.io"
+  },
+  {
+   "id": "4fb0bd1e-1d67-4bed-a4c1-25dccc968813",
+   "slug": "btcc-cryptocurrency-exchange",
+   "name": "BTCC cryptocurrency exchange"
+  },
+  {
+   "id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+   "slug": "mexc-2",
+   "name": "MEXC"
+  },
+  {
+   "id": "79320e18-f5f7-47e7-96c1-679a7336cbe1",
+   "slug": "orangerock",
+   "name": "OrangeRock"
+  },
+  {
+   "id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+   "slug": "베스트월렛",
+   "name": "베스트월렛"
+  },
+  {
+   "id": "a37c7496-e498-4007-b6a6-af4228719a39",
+   "slug": "sofi-crypto",
+   "name": "SoFi Crypto"
+  },
+  {
+   "id": "cd0dd3bc-131d-45b6-9cbe-33e340965701",
+   "slug": "crypto-com-2",
+   "name": "Crypto.com"
+  }
+ ]
+}

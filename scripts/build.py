@@ -1,4 +1,4 @@
-import html, json, os, pathlib, shutil, urllib.parse
+import datetime, html, json, os, pathlib, shutil, urllib.parse
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -78,6 +78,52 @@ ON_NAMES = [x["name"] for x in ENT if x["st"]["kind"] == "on"]
 OFF_ENT = [x for x in ENT if x["st"]["kind"] == "off"]
 
 
+def week_summary(week):
+    total, off, names = 0, 0, {}
+    for slug in latest["slugs"]:
+        f = ROOT / f"data/genrank/{week}/{slug}.json"
+        if not f.exists():
+            return None
+        for r in json.loads(f.read_text(encoding="utf-8"))["responses"]:
+            for x in r.get("entities") or []:
+                k = status(x["name"])["kind"]
+                total += 1
+                off += k != "on"
+                names[x["name"]] = k
+    return {"week": week, "total": total, "off": off, "names": names}
+
+
+HISTORY = [h for h in (week_summary(w) for w in sorted(latest.get("weeks", [WEEK]))) if h]
+STATUS_FILE = ROOT / "data/genrank/status.json"
+FETCH = json.loads(STATUS_FILE.read_text(encoding="utf-8")) if STATUS_FILE.exists() else {"ok": True}
+AGE = (datetime.date.today() - datetime.date.fromisoformat(WEEK)).days
+
+
+def notice():
+    if not FETCH.get("ok", True):
+        return f'<p class="warn" role="status">이번 갱신 때 GenRank.com에서 새 결과를 받지 못했습니다. 마지막으로 받은 {week_label()} 결과를 보여 줍니다. 다음 월요일 아침에 다시 받습니다.</p>'
+    if AGE > 10:
+        return f'<p class="warn" role="status">GenRank.com의 새 주 측정이 아직 올라오지 않았습니다. {AGE}일 전 측정인 {week_label()} 결과를 보여 줍니다.</p>'
+    return ""
+
+
+def history_block():
+    if len(HISTORY) < 2:
+        return '<p class="note">아직 한 주치 결과만 있습니다. 다음 주부터 지난주와 달라진 점을 여기에 적습니다.</p>'
+    cur, prev = HISTORY[-1], HISTORY[-2]
+    new = [n for n in cur["names"] if n not in prev["names"]]
+    gone = [n for n in prev["names"] if n not in cur["names"]]
+    def names(ns):
+        return ", ".join(f'{e(n)}({LABEL[(cur["names"].get(n) or prev["names"][n])]})' for n in ns)
+    lines = []
+    lines.append(f'<li>이번 주 AI 답에 새로 나온 곳: {names(new)}</li>' if new else '<li>이번 주 AI 답에 새로 나온 거래소는 없습니다.</li>')
+    lines.append(f'<li>지난주에는 나왔고 이번 주에는 빠진 곳: {", ".join(e(n) for n in gone)}</li>' if gone else '<li>지난주에 나온 거래소가 이번 주에도 모두 나왔습니다.</li>')
+    d = cur["off"] - prev["off"]
+    lines.append(f'<li>명부에서 확인되지 않은 횟수는 지난주 {prev["off"]}번에서 이번 주 {cur["off"]}번으로 {"늘었습니다" if d > 0 else "줄었습니다" if d < 0 else "그대로입니다"}.</li>')
+    rows = "".join(f'<tr><th>{kdate(h["week"])} 주</th><td>{h["total"]}번 댐</td><td class="k-off">{h["off"]}번 명부에 없음</td><td>{round(100 * h["off"] / h["total"]) if h["total"] else 0}%</td></tr>' for h in reversed(HISTORY))
+    return f'<ul>{"".join(lines)}</ul><table class="reg hist">{rows}</table><p class="note">같은 질문 {len(questions)}개를 주마다 다시 물은 결과입니다. 주별 원문은 <a href="{GENRANK}/c/{CATEGORY}">GenRank.com 암호화폐 거래소</a>에 있습니다.</p>'
+
+
 def rel(depth):
     return "../" * depth
 
@@ -103,6 +149,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Pretendard,
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
 header.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0 14px;border-bottom:2px solid var(--ink)}
+table.hist td{font-variant-numeric:tabular-nums}
+.warn{border:1px solid var(--off);color:var(--off);padding:10px 12px;font-size:14px;margin:16px 0 0}
+.find{display:flex;gap:8px;margin:12px 0 4px}
+.find input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--ink);background:#fff;border-radius:0}
+#found .row,#slip .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
+#found .row small{display:block;color:var(--sub);font-size:13px}
+#found .row>div:last-child{white-space:nowrap}
+.empty{color:var(--sub);font-size:14px;padding:10px 0;margin:0}
 header.top a.home{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
 header.top span{font-size:13px;color:var(--sub);text-align:right}
 h1{font-size:30px;line-height:1.28;letter-spacing:-.02em;margin:34px 0 12px;font-weight:800}
@@ -195,6 +249,7 @@ def page(path, title, desc, body, depth, og):
 <body>
 <div class="wrap">
 <header class="top"><a class="home" href="{rel(depth) or './'}">{NAME}</a><span>{week_label()} · 명부 {kdate(AS_OF)} 기준</span></header>
+{notice()}
 {body}
 <footer class="src">
 <p>출처: <a href="{GENRANK}/c/{CATEGORY}">GenRank.com</a> 암호화폐 거래소 질문 결과({week_label()}), 금융정보분석원 <a href="{FIU_URL}">가상자산사업자 신고에 관한 정보공개 현황</a>({kdate(AS_OF)} 기준).</p>
@@ -267,18 +322,35 @@ def picker():
     return f"""<h2 id="mine">AI가 나에게 권한 곳 대조하기</h2>
 <p class="note">방금 AI에게 추천받은 거래소를 누르면 바로 아래에 대조 결과가 쌓입니다. 주소를 복사해 두면 같은 확인서가 다시 열립니다.</p>
 <div class="pick" id="pick">{labels}</div>
-<div id="slip" aria-live="polite"></div>
+<div id="slip" aria-live="polite"><p class="empty">아직 고른 곳이 없습니다. 위에서 추천받은 거래소를 누르세요.</p></div>
 <p><button class="btn line" id="copy" hidden>이 확인서 주소 복사</button></p>
+<h3>위 목록에 없는 이름이면 명부에서 바로 찾기</h3>
+<div class="find"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="거래소 이름, 법인명, 사업자등록번호" aria-label="신고 명부에서 찾기"></div>
+<div id="found" aria-live="polite"><p class="empty">이름을 두 글자 이상 넣으면 {kdate(AS_OF)} 기준 신고 명부 {len(REG)}개사와 미갱신 {len(LAPSED)}곳에서 찾습니다.</p></div>
+<noscript><p class="warn">이 대조 기능은 자바스크립트가 켜져 있어야 움직입니다. 꺼져 있어도 아래 질문별 대조표와 거래소별 화면은 그대로 볼 수 있습니다.</p></noscript>
 <script>
 const D={json.dumps(data, ensure_ascii=False)};
 const L={json.dumps(LABEL, ensure_ascii=False)},M={json.dumps(MARK, ensure_ascii=False)};
+const R={json.dumps([{"s": r["service"], "c": r["corporation"], "b": r["business_no"], "o": r["scope"]} for r in registry["registered"]], ensure_ascii=False)};
+const X={json.dumps([{"s": r["service"], "c": r["corporation"]} for r in registry["lapsed"]], ensure_ascii=False)};
+const EMPTY=document.getElementById('slip').innerHTML,HINT=document.getElementById('found').innerHTML;
+const esc=t=>t.replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
 const pick=document.getElementById('pick'),slip=document.getElementById('slip'),copy=document.getElementById('copy');
 function draw(){{const on=[...pick.querySelectorAll('input:checked')].map(i=>i.value);
  const rows=D.filter(d=>on.includes(d.n));
  slip.innerHTML=rows.map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{d.n}}</b></a><small>${{d.k==='off'?'신고 명부 28개사에 같은 이름 없음':d.r+' · 사업자등록번호 '+d.b}}</small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`).join('')
-  +(rows.length?`<div class="row"><div><b>${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 명부에 있습니다</b><small>이름을 누르면 입금 전 확인 항목으로 이어집니다</small></div></div>`:'');
+  +(rows.length?'':EMPTY)+(rows.length?`<div class="row"><div><b>${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 명부에 있습니다</b><small>이름을 누르면 입금 전 확인 항목으로 이어집니다</small></div></div>`:'');
  copy.hidden=!rows.length;history.replaceState(null,'',rows.length?'#mine='+encodeURIComponent(on.join(',')):location.pathname);}}
 pick.addEventListener('change',draw);
+const qi=document.getElementById('q'),found=document.getElementById('found');
+qi.addEventListener('input',()=>{{const q=qi.value.trim().toLowerCase();
+ if(q.length<2){{found.innerHTML=HINT;return;}}
+ const hit=(...v)=>v.some(t=>t.toLowerCase().replace(/\s/g,'').includes(q.replace(/\s/g,'')));
+ const a=R.filter(r=>hit(r.s,r.c,r.b)).map(r=>`<div class="row"><div><b>${{esc(r.s)}}</b><small>${{esc(r.c)}} · 사업자등록번호 ${{r.b}} · 신고 업무 ${{esc(r.o)}}</small></div><div class="k-on">${{M.on}} ${{L.on}}</div></div>`);
+ const b=X.filter(r=>hit(r.s,r.c)).map(r=>`<div class="row"><div><b>${{esc(r.s)}}</b><small>${{esc(r.c)}} · 신고 유효기간이 지나 갱신하지 않은 곳</small></div><div class="k-off">${{M.lapsed}} ${{L.lapsed}}</div></div>`);
+ const c=D.filter(d=>hit(d.n)&&!R.some(r=>r.b===d.b&&hit(r.s,r.c,r.b))).map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{esc(d.n)}}</b></a><small>이번 주 AI 답에 ${{d.c}}번 나온 이름${{d.b?' · 명부에는 '+esc(d.r)+' ('+d.b+')':''}}</small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`);
+ const all=[...a,...b,...c];
+ found.innerHTML=all.length?all.join(''):`<p class="empty">「${{esc(qi.value.trim())}}」은(는) 신고 명부 ${{R.length}}개사와 미갱신 ${{X.length}}곳, 이번 주 AI 답 어디에도 없는 이름입니다. 영문 이름이나 법인명으로 다시 찾아보고, 그래도 없으면 <a href="{FIU_URL}">금융정보분석원 명부 원문</a>에서 확인하세요.</p>`;}});
 const m=location.hash.match(/^#mine=(.+)$/);if(m){{const want=decodeURIComponent(m[1]).split(',');pick.querySelectorAll('input').forEach(i=>i.checked=want.includes(i.value));draw();}}
 copy.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(location.href);copy.textContent='복사했습니다';}}catch(_){{copy.textContent='주소창의 주소를 복사해 주세요';}}}});
 </script>"""
@@ -303,6 +375,8 @@ def build_index():
 <h2>{e(q["text"])}</h2>
 <p class="note"><a href="{gr_q(q["slug"])}">GenRank.com에서 이 질문의 답 원문 보기</a> · {week_label()}</p>
 {answers_block(q, 0)}
+<h2 id="weeks">지난주와 달라진 것</h2>
+{history_block()}
 <h2>매주 다시 대조합니다</h2>
 <p>GenRank.com은 일요일마다 같은 질문을 다시 묻습니다. AI의 추천이 바뀌면 이 표도 바뀝니다. <a href="feed.xml">주간 결과 피드</a>를 구독하면 새 주 결과를 받아 볼 수 있습니다.</p>
 """

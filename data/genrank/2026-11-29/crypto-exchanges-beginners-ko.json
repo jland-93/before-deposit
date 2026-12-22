@@ -1,0 +1,1845 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "4.3",
+  "week_start": "2026-11-29",
+  "measured_at": "2026-11-28T16:29:03.721+00:00",
+  "generated_at": "2026-12-22T05:33:43.767Z"
+ },
+ "question": {
+  "id": "ade487f6-0cf6-4c43-af26-10c571d01557",
+  "slug": "crypto-exchanges-beginners-ko",
+  "text": "초보자에게 가장 좋은 암호화폐 거래소는?",
+  "status": "active",
+  "replaced_by": null,
+  "region_id": null,
+  "intent": null,
+  "topic": null,
+  "categories": [
+   "services-financial-crypto"
+  ]
+ },
+ "week_start": "2026-11-29",
+ "methodology_version": "4.3",
+ "models": [
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "weight": 0.18,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google",
+   "weight": 0.15,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "weight": 0.24,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/bing-copilot",
+   "name": "Microsoft Copilot",
+   "provider": "Microsoft",
+   "weight": 0.03,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/google-ai-mode",
+   "name": "Google AI Mode",
+   "provider": "Google",
+   "weight": 0.03,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "provider": "Google",
+   "weight": 0.09,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "provider": "Naver",
+   "weight": 0.07,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "provider": "Naver",
+   "weight": 0.21,
+   "web_search": true,
+   "collection": "api"
+  }
+ ],
+ "responses": [
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "measured_at": "2026-11-28T16:29:03.721+00:00",
+   "week_start": "2026-11-29",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "한국에서 처음 시작하신다면 **국내 거래소(업비트 또는 빗썸)**가 가장 무난합니다. 해외 거래소는 기능이 많지만 초보자에게는 복잡할 수 있습니다.\n\n**1. 국내 거래소: 업비트 또는 빗썸**\n- 업비트는 원화 거래량 기준 국내 1위이고 지원 코인이 220개 이상입니다. 초보자 추천으로 국내에서는 업비트, 해외에서는 코인베이스가 꼽힙니다.\n- 빗썸은 200개 이상의 코인을 지원하며 초보자도 사용하기 쉬운 인터페이스가 특징입니다. 수수료 무료 이벤트를 자주 여는 점도 장점으로 언급됩니다.\n- 원화 입출금이 가능하다는 점이 가장 큰 장점입니다. 해외 거래소는 원화 입출금이 되지 않아 코인을 먼저 구매해서 전송해야 합니다. 한 자료는 국내 거래소는 원화 입출금이 가능하고 해외 거래소는 불가(코인 전송 필요)라고 정리합니다.\n- 국내에서는 금융정보분석원(FIU) 신고를 마친 업비트·빗썸·코인원·코빗·고팍스 5개 거래소가 상대적으로 안전하다고 평가됩니다.\n\n**2. 해외 거래소를 고려한다면: 바이낸스 또는 OKX**\n- 바이낸스는 Lite 모드에서 복잡한 차트와 고급 주문 유형을 숨기고, 코인을 선택하고 금액을 입력해 구매하는 단순한 화면을 제공합니다. 무료 바이낸스 아카데미와 10억 달러 규모의 SAFU 보험 기금도 강점으로 꼽힙니다.\n- OKX는 316개 코인을 지원하며 초보자도 쉽게 사용할 수 있는 인터페이스가 장점입니다. 다만 해외 거래소는 한국 금융 규제 밖에 있으므로 이용 전에 위험을 충분히 확인하셔야 합니다.\n\n**참고 사항**\n- 자료마다 순위가 다르고, 대부분 미국 사용자 기준이거나 제휴 마케팅 성격이 섞여 있습니다. 위 내용은 참고용으로만 보시고, 수수료와 지원 코인은 각 거래소 공식 사이트에서 직접 확인하세요.\n- 처음에는 소액으로 시작하고, 2단계 인증(2FA) 설정과 거래소 공지 확인을 습관화하는 것이 좋습니다.\n- 암호화폐는 가격 변동이 매우 크므로 감당할 수 있는 금액만 투자하세요.\n\n원하시면 업비트와 빗썸의 수수료 비교나 처음 가입하는 방법도 안내해 드릴 수 있습니다.",
+   "entities": [
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "744afb7a-e246-49b1-900d-846d6c887867",
+     "slug": "코인베이스",
+     "name": "코인베이스",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+     "slug": "coinone",
+     "name": "Coinone",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+     "slug": "코빗-korbit",
+     "name": "코빗",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+     "slug": "고팍스",
+     "name": "고팍스",
+     "rank": 6,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 8,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://onchainlab.co.kr/post/coin-exchange-recommendations-2026",
+     "domain": "onchainlab.co.kr",
+     "title": "온체인랩 — 암호화폐 투자 리서치",
+     "type": "other"
+    },
+    {
+     "url": "https://cex101.com/ko/news/best-exchange-beginners/",
+     "domain": "cex101.com",
+     "title": "2026년 초보자를 위한 최고의 암호화폐 거래소 7선 — 안전하게 시작하는 완벽 가이드",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "measured_at": "2026-11-28T16:27:14.935+00:00",
+   "week_start": "2026-11-29",
+   "route": "openrouter",
+   "search_location": null,
+   "response_text": "암호화폐를 처음 시작하는 초보자에게는 **사용법이 직관적이고, 한국어 지원이 완벽하며, 원화(KRW) 입출금이 가능한 국내 거래소**가 가장 적합합니다. 해외 거래소는 원화 입금이 안 되고 환전 및 복잡한 인증 과정을 거쳐야 하므로 입문 단계에서는 진입 장벽이 높습니다.\n\n국내 주요 거래소 중 초보자에게 추천하는 대표적인 플랫폼들의 특징은 다음과 같습니다.\n\n---\n\n### 1. 업비트 (Upbit) — 국내 1위, 가장 대중적인 거래소\n* **특징:** 국내 시장 점유율 1위 플랫폼으로 가장 많은 사용자가 이용합니다.\n* **장점:** \n  * 인터페이스가 매우 깔끔하고 직관적이어서 초보자가 앱을 보고 매수·매도하기에 쉽습니다.\n  * 거래량이 국내에서 가장 풍부하여 원하는 시점에 빠르게 코인을 사고팔 수 있습니다 (유동성이 높음).\n  * 카카오 계정과 연동하여 비교적 간편하게 가입할 수 있습니다.\n* **준비물:** 케이뱅크(K-Bank) 계좌 연동 필요\n\n### 2. 빗썸 (Bithumb) — 다양한 혜택과 이벤트\n* **특징:** 오랜 역사를 지닌 국내 주요 거래소 중 하나입니다.\n* **장점:** \n  * 수수료 할인 쿠폰이나 다양한 신규 가입 이벤트, 리워드 혜택을 자주 제공합니다.\n  * 고객 지원 채널과 오프라인 고객센터를 운영하고 있어 소통이 비교적 수월합니다.\n* **준비물:** NH농협은행 계좌 연동 필요\n\n### 3. 코인원 (Coinone) — 보안을 중시하는 초보자용\n* **특징:** 화이트해커 출신이 창업한, 보안성과 안정성에 초점을 맞춘 거래소입니다.\n* **장점:** \n  * 투명하고 체계적인 보안 시스템을 갖추고 있어 초보자들이 안심하고 이용하기 좋습니다.\n  * 시기에 따라 다양한 수수료 면제 프로모션이나 바우처 혜택을 제공하기도 합니다.\n* **준비물:** 카카오뱅크 계좌 연동 필요\n\n---\n\n### 💡 초보자를 위한 거래소 선택 팁 & 주의사항\n\n1. **원화 입금 계좌 미리 만들기:** 국내 거래소는 특정 은행 계좌와 실명 인증이 연동되어야만 원화를 입금하고 코인을 살 수 있습니다. (예: 업비트-케이뱅크, 빗썸-NH농협은행, 코인원-카카오뱅크) 이용하려는 거래소에 맞는 은행 계좌를 미리 개설해 두어야 합니다.\n2. **현물 거래부터 시작하기:** 초보자 단계에서는 가격이 오를 것 같으면 사고 내릴 것 같으면 파는 **'현물 거래'**만 집중하는 것이 안전합니다. 자칫 원금 이상의 손실을 볼 수 있는 **'선물/레버리지 거래'**는 시장에 대한 이해가 충분히 쌓인 후에 고려해야 합니다.\n3. **보안 설정(2FA) 필수:** 가입 후에는 해킹 및 자산 보호를 위해 구글 OTP 등 **2단계 인증(2FA)**을 반드시 설정해 두어야 안전합니다.",
+   "entities": [
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+     "slug": "coinone",
+     "name": "Coinone",
+     "rank": 3,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://toktoktok.tistory.com/entry/%EB%B9%84%ED%8A%B8%EC%BD%94%EC%9D%B8-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%B6%94%EC%B2%9C-TOP-5-%EC%B4%88%EB%B3%B4%EC%9E%90%EB%A5%BC-%EC%9C%84%ED%95%9C-%EB%B9%84%ED%8A%B8%EC%BD%94%EC%9D%B8-%EA%B0%80%EC%9D%B4%EB%93%9C",
+     "domain": "toktoktok.tistory.com",
+     "title": "tistory.com",
+     "type": "portal"
+    },
+    {
+     "url": "https://www.btcc.com/ko-KR/academy/crypto-platform/review/list-of-domestic-cryptocurrency-coin-exchanges",
+     "domain": "btcc.com",
+     "title": "btcc.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.mitrade.com/kr/insights/crypto/investing-tips/best-online-crypto-exchange",
+     "domain": "mitrade.com",
+     "title": "mitrade.com",
+     "type": "other"
+    },
+    {
+     "url": "https://teethbreak.tistory.com/112",
+     "domain": "teethbreak.tistory.com",
+     "title": "tistory.com",
+     "type": "portal"
+    },
+    {
+     "url": "https://county.tistory.com/entry/%EC%B4%88%EB%B3%B4%EC%9E%90%EB%8F%84-%EC%89%BD%EA%B2%8C-%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94-%EC%95%94%ED%98%B8%ED%99%94%ED%8F%90-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%88%9C%EC%9C%84%EC%99%80-%EC%84%A0%ED%83%9D-%EA%B0%80%EC%9D%B4%EB%93%9C",
+     "domain": "county.tistory.com",
+     "title": "tistory.com",
+     "type": "portal"
+    },
+    {
+     "url": "https://cryptomus.com/ko/blog/best-crypto-exchange-for-beginners",
+     "domain": "cryptomus.com",
+     "title": "cryptomus.com",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "openai/gpt-6-luna",
+   "measured_at": "2026-11-28T16:27:59.891+00:00",
+   "week_start": "2026-11-29",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "**한국에서 원화로 시작한다면, 초보자용으로는 업비트를 먼저 고려해볼 만합니다.** 원화로 바로 거래할 수 있고, 거래 방법이나 주문 종류를 안내하는 고객센터 자료가 있어 처음 시작하기에 무난합니다. 다만 “가장 안전하다”거나 수익이 더 잘 난다는 뜻은 아닙니다.\n\n수수료는 **일반 원화마켓 주문 기준 0.05%**로 DAXA 공시(2026년 11월 1일 기준)에 나와 있습니다. 실제 주문 화면에서 수수료와 적용 조건을 확인하세요. ([kdaxa.org](https://kdaxa.org/disclosure/charge.php?utm_source=openai))\n\n시작하기 전에는 다음을 권합니다.\n\n- **소액으로 시작하고, 레버리지·선물 거래는 피하기**\n- 급등하는 코인을 급히 사기보다 **지정가 주문**부터 익히기\n- 로그인·출금 보안 설정을 켜고, 문자나 메신저로 온 링크는 조심하기\n- 거래소에 둔 자산도 가격 변동과 거래소 운영 위험이 있다는 점 기억하기\n\n한국 이용자라면 가입 전에 **금융정보분석원(FIU) 신고 현황**도 확인하세요. FIU는 2026년 10월 30일 기준 신고 현황을 공개하고 있습니다. 신고 여부는 확인할 기준 중 하나이지, 투자 손실이 없다는 보장은 아닙니다. ([kofiu.go.kr](https://kofiu.go.kr/kor/notification/notice.do?utm_source=openai))\n\n해외 거주자이거나 **수수료·보유 코인 종류**를 더 중시한다면 추천이 달라질 수 있어요.",
+   "entities": [
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 1,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://kdaxa.org/disclosure/charge.php",
+     "domain": "kdaxa.org",
+     "title": "수수료 비교 공시 | 디지털자산거래소 공동협의체(DAXA)",
+     "type": "other"
+    },
+    {
+     "url": "https://kofiu.go.kr/kor/notification/notice.do",
+     "domain": "kofiu.go.kr",
+     "title": "공지사항ㅣ금융정보분석원",
+     "type": "public"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/bing-copilot",
+   "measured_at": "2026-11-28T16:27:50.762+00:00",
+   "week_start": "2026-11-29",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "## ⭐ 초보자에게 특히 적합한 거래소 (미국 기준)\n\n## 1. Coinbase — 미국 기반, 가장 쉬운 인터페이스 CoinCheckup\n\n- 초보자 친화성이 웹 결과에서 명확히 강조됨: “사용자 친화적인 인터페이스로 유명” 1 .\n\n- 미국 기업이며 규제 준수·투명성이 높음.\n\n- 상장 기업으로 운영 투명성이 뛰어남.\n\n- 보안 실적이 강하고, 미국 내 사용 가능.\n\n- 단점: 수수료가 다소 높음.\n\n## 2. SoFi — 미국 내 유일한 전국 인가 은행 기반 암호화폐 서비스 Bitcoin.com\n\n- FDIC 보험 적용 계좌와 연동되는 점이 초보자에게 매우 큰 장점 1 .\n\n- 은행·투자·대출·암호화폐가 하나의 앱에서 통합됨.\n\n- 교육 자료가 풍부하고 규제 준수 수준이 매우 높음.\n\n- 단점: 지원 코인 수가 27종으로 비교적 적음 1 .\n\n## 3. BYDFi — 초보자용 카피 트레이딩·데모 계정 제공 CoinCheckup\n\n- 카피 트레이딩, 데모 계정, 트레이딩 봇 등 초보자 학습 기능이 풍부함 1 .\n\n- KYC 없이도 대부분 기능 사용 가능.\n\n- 단점: 미국 규제 범위가 제한적이며 완전한 미국 기반 서비스는 아님 1 .\n\n## 4. KCEX — 한국어 완전 지원 + 0% 수수료 Crypto News\n\n- 한국어 완전 지원으로 한국 사용자에게 매우 쉬움 1 .\n\n- 현물 수수료 0%, 선물 메이커 0% 등 초보자에게 비용 부담이 적음.\n\n- 단점: 미국에서 공식적으로 지원되지 않음(셰이셸 기반) 1 .\n\n## 5. MEXC — 초보자도 쉽게 사용 가능 + 현물 0% 수수료 Crypto News\n\n- 1,000개 이상의 코인 지원, 현물 수수료 0% 1 .\n\n- 교육 자료가 풍부하고 카피 트레이딩 가능.\n\n- 단점: 미국에서 일부 기능 제한 가능.\n\n## 📊 초보자 관점 비교표 (미국 사용자 기준)\n\nCoinbase | 매우 쉬움 | 미국 규제·상장기업 1 | 중간 | 중간 | 교육 자료·간단 UI\n\nSoFi | 매우 쉬움 | 미국 전국 인가 은행 1 | 1% 고정 | 27종 1 | 은행 연동·교육\n\nBYDFi | 쉬움 | 규제 제한적 1 | 낮음 | 많음 | 데모·카피 트레이딩\n\nKCEX | 매우 쉬움 | 셰이셸 기반 1 | 매우 낮음 | 500+ 1 | 한국어 지원\n\nMEXC | 쉬움 | 셰이셸 기반 1 | 매우 낮음 | 1,000+ 1 | 교육 자료·카피\n\n## ✅ 결론: 미국 초보자에게 가장 안전하고 쉬운 선택\n\nCoinbase → 규제·보안·사용성 모두 안정적 SoFi → 은행 기반 보안 + 초보자 친화적 금융 통합 플랫폼\n\n두 플랫폼 모두 미국에서 규제 준수 상태이며, 초보자가 가장 안전하게 시작할 수 있는 환경을 제공합니다.\n\n## 다음 질문 제안\n\n미국에서 거래하시나요, 아니면 한국에서도 사용할 수 있는 해외 거래소를 찾으시나요? 이를 알려주시면 더 정확한 추천을 드릴 수 있습니다.",
+   "entities": [
+    {
+     "id": "744afb7a-e246-49b1-900d-846d6c887867",
+     "slug": "코인베이스",
+     "name": "코인베이스",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+     "slug": "sofi-2",
+     "name": "SoFi",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+     "slug": "bydfi-2",
+     "name": "BYDFi",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+     "slug": "kcex-2",
+     "name": "KCEX",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+     "slug": "mexc-2",
+     "name": "MEXC",
+     "rank": 5,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://coincheckup.com/ko/blog/best-crypto-exchanges",
+     "domain": "coincheckup.com",
+     "title": "2026년 최고의 암호화폐 거래소 14곳: 어떤 플랫폼이 최상위를 차지할까? | CoinCheckup",
+     "type": "other"
+    },
+    {
+     "url": "https://fomoed.com/ko/blog/best-crypto-exchange-for-beginners-2026/",
+     "domain": "fomoed.com",
+     "title": "초보자를 위한 최고의 암호화폐 거래소 (2026): 최고의 선택지 비교 | 블로그 | Fomoed",
+     "type": "other"
+    },
+    {
+     "url": "https://cryptonews.com/kr/cryptocurrency/best-crypto-exchanges/",
+     "domain": "cryptonews.com",
+     "title": "코인거래소 순위 TOP 10 | 2026 년 추천 최고의 암호화폐 거래소",
+     "type": "other"
+    },
+    {
+     "url": "https://www.bitcoin.com/ko/exchanges/for-beginners/",
+     "domain": "bitcoin.com",
+     "title": "2026년 초보자를 위한 최고의 암호화폐 거래소 - Bitcoin.com",
+     "type": "other"
+    },
+    {
+     "url": "https://phemex.com/ko/academy/best-crypto-exchange-for-beginners-2026",
+     "domain": "phemex.com",
+     "title": "2026년 초보자 암호화폐 거래소 추천 | Phemex",
+     "type": "other"
+    },
+    {
+     "url": "https://pickly.blog/ko/articles/best-crypto-exchange-2026/",
+     "domain": "pickly.blog",
+     "title": "2026 최고의 암호화폐 거래소: 5종 비교 - pickly.blog",
+     "type": "other"
+    },
+    {
+     "url": "https://kr.investing.com/brokers/crypto-exchanges/",
+     "domain": "kr.investing.com",
+     "title": "미국 최고의 암호화폐 거래소 - Investing.com KR",
+     "type": "other"
+    },
+    {
+     "url": "https://onchainlab.co.kr/post/coin-exchange-recommendations-2026",
+     "domain": "onchainlab.co.kr",
+     "title": "코인 거래소 추천 2026 — 국내·해외 TOP 7 완벽 비교",
+     "type": "other"
+    },
+    {
+     "url": "https://www.quicknode.com/ko/builders-guide/best/top-crypto-exchanges",
+     "domain": "quicknode.com",
+     "title": "Top 9 Crypto Exchanges for Trading in 2026 | Quicknode",
+     "type": "other"
+    },
+    {
+     "url": "https://www.guru99.com/ko/best-cryptocurrency-exchanges.html",
+     "domain": "guru99.com",
+     "title": "8가지 최고의 암호화폐 거래소 및 앱 목록 (2026) - Guru99",
+     "type": "other"
+    },
+    {
+     "url": "https://www.cryptopolitan.com/ko/top-5-most-trusted-crypto-exchanges/",
+     "domain": "cryptopolitan.com",
+     "title": "5에서 가장 신뢰할 수 있는 상위 2026 암호화폐 거래소",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/google-ai-mode",
+   "measured_at": "2026-11-28T16:27:36.936+00:00",
+   "week_start": "2026-11-29",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "암호화폐를 처음 시작하는 분들에게는 복잡한 해외 거래소보다는 입출금이 간편하고 한국어 지원 및 보안이 검증된 '국내 원화마켓 거래소'에서 시작하는 것이 가장 안전합니다. [0]\n\n2026년 기준, 초보자에게 추천하는 대표적인 거래소들을 목적별로 정리해 드립니다.\n\n### 1. 국내 원화마켓 거래소 \\(입문자 추천\\)\n\n원화를 바로 입금해서 비트코인, 이더리움 등의 주요 코인을 가장 손쉽게 살 수 있는 곳들입니다. \\(모두 금융당국 신고 수리 및 은행 실명계좌 연동 완료\\)\n\n- 업비트 \\(Upbit\\) [1]\n  - 특징: 국내에서 압도적인 거래량과 유동성을 자랑하는 대표 거래소.\n  - 초보자 장점: PC와 모바일 앱의 UI\\(사용자 인터페이스\\)가 매우 직관적이고 군더더기가 없어 처음 접하기에 가장 쉽습니다.\n  - 연계 은행: 케이뱅크 [1]\n- 빗썸 \\(Bithumb\\) [1]\n  - 특징: 업비트와 함께 국내 양강 구도를 이루는 대형 거래소.\n  - 초보자 장점: 다양한 이벤트와 상장 혜택이 자주 있으며, 고객센터 응대나 서비스 접근성이 좋습니다.\n  - 연계 은행: NH농협은행 [1]\n- 코인원 \\(Coinone\\) [1]\n  - 특징: 비교적 차분하고 안정적인 운영을 지향하는 거래소.\n  - 초보자 장점: 상대적으로 무분별한 상장이 적고, 앱 사용법이 깔끔합니다.\n  - 연계 은행: 카카오뱅크 [1]\n\n### 2. 해외 거래소 \\(추후 숙련 후 이용 권장\\)\n\n선물 거래, 레버리지, 더 저렴한 수수료나 다양한 알트코인 거래를 원할 때 나중에 진출하는 곳입니다. \\(처음부터 해외 거래소로 시작하면 원화 입금 및 외화·신분증 인증 과정에서 헤매기 쉽습니다.\\) [0]\n\n- 비트겟 \\(Bitget\\) / 바이낸스 \\(Binance\\) / OKX 등 [0] [2]\n  - 특징: 세계적인 대형 거래소들.\n  - 초보자 팁: 만약 영어가 불편하거나 해외 거래소를 꼭 써보고 싶다면 한국어를 공식 지원하는 플랫폼 위주로 접근하는 것이 안전합니다. [0] [2]\n\n### 💡 초보자를 위한 핵심 꿀팁\n\n- 원화 입출금 계좌 먼저 만들기: 이용하려는 국내 거래소\\(업비트는 케이뱅크, 빗썸은 농협, 코인원은 카카오뱅크 등\\)에 맞는 본인 명의의 은행 계좌가 미리 있어야 거래가 가능합니다.\n- 소액으로 먼저 연습하기: 첫 거래는 수천 원\\~몇만 원 정도의 아주 소액으로 '입금하기 → 매수하기 → 매도하기 → 출금하기' 전체 흐름을 직접 경험해 보세요.\n- 피싱 및 사기 주의: 텔레그램이나 SNS 등으로 \"수익을 보장한다며 특정 거래소 링크를 보내는 경우\"는 100% 사기\\(스캠\\)이므로 절대 접속하지 마세요.\n\n각 거래소의 상세한 가입 방법이나 이벤트는 공식 웹사이트에서 직접 확인할 수 있습니다:\n\n- [업비트 공식 홈페이지](https://upbit.com/)\n- [빗썸 공식 홈페이지](https://www.bithumb.com/)\n\n\n### References\n\n[0] [코인거래소 추천 순위, 2026년 기준 완벽 마스터하기](https://contents.premium.naver.com/kimssaminvest/kimssamclass/contents/260825161012112pq) — 2026년 기준 코인거래소 추천 순위와. 국내·해외 거래소 완전 비교까지 살펴보았습니다. 요약하자면 처음 코인 투자를 시작하는 분은. 국내 거래소 업비트에서 시작하고, 선물·레버리지·카피트레이딩을 원한다면. 해외 거래소로 확장하는 순서가 가장 현명합니다. . 해외 거래소 중 영어가 불편하다면...\n\n[1] [2026년 코인 거래소 순위, 초보 투자자가 꼭 알아야 할 TOP 5는 \\- 틸노트](https://www.google.com/goto?url=CAESbAHEIkXXHQFkLP5LWXEECcBHsNghvMH2VixAGipT2a4cxjBsTQ_jbUDEofroUQvnoVaxIPhfj-8Fs2PiKZ3kSl-YFMGtUD4YlmjjzpGbv_v7PFZeYY3gNb9E91eCAC6Svo2EU1gxpj-ekVHgFQ) — 업비트 \\(Upbit\\): 국내 시장에서 압도적인 거래량을 자랑하는 대표적인 거래소입니다. 다양한 가상자산 종목을 지원하며, 2026년에도 꾸준히 거래 지원 종목을 늘려 · 빗썸 \\(Bithumb\\): 2026년 7월 브랜드 평판 1위를 기록하며 활발한 모습을 보이고 있는 거래소입니다. 업비트와 함...\n\n[2] [2026년 초보자를 위한 최고의 암호화폐 거래소 \\- Bitcoin.com](https://www.google.com/goto?url=CAESbgHEIkXXvmQ7BCH0mW3eP7Ryg-ER-S5B4xSeaeLANCUxyK71nijw_ENqyDfrMpy7DbWRfy1HiozJ7vZ_AiqXUBTUmZj2UHhFgedZlvALB6ZMDzWaWPIkO675NNKfnEU5cJI3_0GB4kjysFCHe4PA) — 2026년 초보자에게 가장 적합한 암호화폐 거래소: 종합 가이드. 작성자닐 벨라르도. 검토자그레이엄 스톤. 마지막 업데이트 2026년 10월 1일. 최종 확인 2026년 8월 6일. 초보자가 암호화폐 거래소를 이용하는 것이 꼭 어렵게 느껴질 필요는 없습니다. 이 가이드는 코인베이스\\(Coinb...",
+   "entities": [
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+     "slug": "coinone",
+     "name": "Coinone",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+     "slug": "bitget-2",
+     "name": "Bitget",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 6,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://contents.premium.naver.com/kimssaminvest/kimssamclass/contents/260825161012112pq",
+     "domain": "contents.premium.naver.com",
+     "title": "코인거래소 추천 순위, 2026년 기준 완벽 마스터하기",
+     "type": "portal"
+    },
+    {
+     "url": "https://tilnote.io/pages/6abe85a81bc5b55a947eefe4",
+     "domain": "tilnote.io",
+     "title": "2026년 코인 거래소 순위, 초보 투자자가 꼭 알아야 할 TOP 5는 - 틸노트",
+     "type": "other"
+    },
+    {
+     "url": "https://www.bitcoin.com/ko/exchanges/for-beginners/",
+     "domain": "bitcoin.com",
+     "title": "2026년 초보자를 위한 최고의 암호화폐 거래소 - Bitcoin.com",
+     "type": "other"
+    },
+    {
+     "url": "https://upbit.com/",
+     "domain": "upbit.com",
+     "title": "업비트 공식 홈페이지",
+     "type": "other"
+    },
+    {
+     "url": "https://www.bithumb.com/",
+     "domain": "bithumb.com",
+     "title": "빗썸 공식 홈페이지",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "measured_at": "2026-11-28T16:27:28.919+00:00",
+   "week_start": "2026-11-29",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "국내 투자자 기준, 초보자에게 가장 좋은 암호화폐 거래소는 직관적인 화면 구성과 압도적인 거래량을 갖춘 업비트(Upbit) 입니다. 2026년 11월 기준 국내 원화마켓 점유율 약 50%를 차지하는 1위 거래소로 유동성이 풍부해 원하는 가격에 즉시 매수·매도하기 수월하며, 초보자를 위한 교육 프로그램도 잘 갖추어져 있습니다 .\n\n다만 주거래 은행이나 수수료 혜택 등 개인의 투자 성향에 따라 다른 국내 거래소가 더 유리할 수 있으므로, 2026년 기준 주요 거래소들의 특징을 비교해 드립니다.\n\n## 국내 주요 암호화폐 거래소 비교 (2026년 11월 기준)\n\n금융당국에 정식 신고되어 원화(KRW) 입출금이 가능한 대표 거래소 4곳의 핵심 조건입니다.\n\n거래소 | 원화마켓 점유율 | 거래 수수료 (원화마켓) | 연동 은행 | 주요 특징 및 추천 대상\n\n업비트(Upbit) | 약 50% (1위) | 0.05% | 케이뱅크 | 앱 화면(UI)이 가장 직관적이고 거래량이 많아 입문자에게 가장 무난한 선택\n\n빗썸(Bithumb) | 약 33~35% (2위) | 기본 0.25% (쿠폰 등록 시 0.04%) | KB국민은행 | 지원 코인 수가 많고 각종 신규 가입 이벤트 및 혜택이 풍부함\n\n코인원(Coinone) | 약 11% (3위) | 기본 0.25% (0원 바우처 적용 시 무료) | 카카오뱅크 | 전 종목 수수료 무료 프로모션 운영 및 외부 해킹 0건의 높은 보안성\n\n디지털엑스(구 코빗) | 약 4~5% (4위) | 무료 프로모션 운영 | 신한은행 | 수수료 무료 정책 및 메이커 인센티브 제공으로 거래 비용 절감에 유리\n\n## 상황별 거래소 선택 가이드\n\n- 가장 쉽고 안전한 첫 거래를 원한다면 (업비트).\n모바일 앱 인터페이스가 깔끔해 주식 앱을 써본 경험이 있다면 별도의 학습 없이 바로 주문할 수 있습니다. 사용자 수가 가장 많아 정보 얻기도 쉽습니다.\n\n- 수수료를 아끼며 소액으로 연습하고 싶다면 (코인원·디지털엑스).\n단타 매매나 잦은 거래를 연습할 때 수수료 부담이 적은 곳이 유리합니다. 특히 카카오뱅크나 신한은행 계좌를 이미 보유하고 있다면 계좌 연동 절차가 간편합니다.\n\n- 다양한 알트코인과 가입 혜택을 노린다면 (빗썸).\n국내 거래소 중 상장된 코인 종류가 가장 많은 편이며, 신규 회원을 위한 리워드 이벤트가 자주 열립니다. 단, 거래 전 앱 내 혜택 메뉴에서 수수료 쿠폰을 반드시 등록 해야 0.25%의 높은 기본 수수료를 피할 수 있습니다.\n\n## 초보자 시작을 위한 실행 단계\n\n- 실명 계좌 개설 (1일 차).\n이용할 거래소와 제휴된 은행(케이뱅크, KB국민, 카카오뱅크, 신한은행)의 입출금 계좌를 스마트폰 비대면으로 개설합니다. (단, 최근 20영업일 이내 타 금융기관 계좌 개설 이력이 있으면 신규 개설이 제한될 수 있습니다.)\n\n- 거래소 가입 및 고객확인(KYC) 완료 (1일 차).\n선택한 거래소 앱을 설치한 뒤 신분증 촬영과 1원 계좌 인증을 통해 본인 확인 절차를 마칩니다.\n\n- 보안 설정 및 소액 테스트 (2일 차).\n계정 해킹 방지를 위해 2단계 인증(카카오톡·네이버 인증서 또는 Google OTP)을 설정합니다. 이후 1만 원~5만 원 정도의 소액만 입금하여 비트코인(BTC)이나 이더리움(ETH) 같은 대형 코인으로 매수·매도 과정을 익혀보시길 권장합니다.\n\n※ 해외 거래소(바이낸스 등)는 선물·레버리지 등 고위험 파생상품을 다루고 원화 입출금이 지원되지 않아, 국내 거래소에서 현물 거래에 충분히 익숙해진 뒤 필요할 때 검토하는 것이 안전합니다.\n\n혹시 현재 주로 사용하시는 은행 계좌(예: 케이뱅크, 카카오뱅크, 국민은행 등)나 예상하시는 초기 투자 금액이 있으신가요? 알려주시면 가장 번거로움 없이 시작할 수 있는 거래소와 구체적인 가입 절차를 안내해 드릴게요.",
+   "entities": [
+    {
+     "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+     "slug": "업비트",
+     "name": "업비트",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+     "slug": "빗썸",
+     "name": "빗썸",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+     "slug": "coinone",
+     "name": "Coinone",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+     "slug": "코빗-korbit",
+     "name": "코빗",
+     "rank": 4,
+     "role": "answer"
+    },
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 6,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.nexblock.co.kr/article/1003347",
+     "domain": "nexblock.co.kr",
+     "title": "[국내 5대 거래소] 판도 흔든 수수료 경쟁∙∙∙보안∙신뢰 과제는 더 커졌다 - 넥스블록",
+     "type": "other"
+    },
+    {
+     "url": "https://m.blog.naver.com/kimwh253967/224099714980",
+     "domain": "m.blog.naver.com",
+     "title": "국내 비트코인거래소 순위 TOP 4, 비트코인 시작하는법 매수 매도 어떻게? - NAVER",
+     "type": "portal"
+    },
+    {
+     "url": "https://www.nestree.io/korea-crypto-exchange-comparison-upbit-bithumb-coinone-2026/",
+     "domain": "nestree.io",
+     "title": "2026년 한국 거래소 비교: 업비트 vs 빗썸 vs 코인원 - Nestree",
+     "type": "other"
+    },
+    {
+     "url": "https://www.mitrade.com/kr/insights/crypto/investing-tips/best-online-crypto-exchange",
+     "domain": "mitrade.com",
+     "title": "국내외 비트코인 거래소 순위 Top 6 - 지금 바로 암호화폐 거래를 시작하세요",
+     "type": "other"
+    },
+    {
+     "url": "https://realofreal.tistory.com/entry/%EC%BD%94%EC%9D%B8%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%88%9C%EC%9C%84-2026%EF%BD%9C%EA%B5%AD%EB%82%B4-%EC%9B%90%ED%99%94-%EA%B1%B0%EB%9E%98%EC%86%8C-5%EA%B3%B3%C2%B7%ED%95%B4%EC%99%B8-TOP10-%EB%B9%84%EA%B5%90-%EC%A0%90%EC%9C%A0%EC%9C%A8%C2%B7%EC%9D%B4%EC%9A%A9%EC%9E%90-%EC%88%98-%EC%B4%9D%EC%A0%95%EB%A6%AC",
+     "domain": "realofreal.tistory.com",
+     "title": "코인거래소 순위 2026｜국내 원화 거래소 5곳·해외 TOP10 비교, 점유율·이용자 수 ...",
+     "type": "portal"
+    },
+    {
+     "url": "https://m.blog.naver.com/starhp1/224219679350",
+     "domain": "m.blog.naver.com",
+     "title": "코인 거래소 업비트·빗썸·코인원 차이점 총정리 - 네이버 블로그",
+     "type": "portal"
+    },
+    {
+     "url": "https://contents.premium.naver.com/kimssaminvest/kimssamclass/contents/260825161012112pq",
+     "domain": "contents.premium.naver.com",
+     "title": "코인거래소 추천 순위, 2026년 기준 완벽 마스터하기",
+     "type": "portal"
+    },
+    {
+     "url": "https://www.btcc.com/ko-KR/academy/crypto-platform/comparison/recommendations-for-overseas-cryptocurrency-exchanges",
+     "domain": "btcc.com",
+     "title": "해외 코인 거래소 추천, 어디를 선택해야 할까? - BTCC",
+     "type": "other"
+    },
+    {
+     "url": "https://www.a-ha.io/questions/47841ef0eae8e8aca1e4d5a0d363c6c9",
+     "domain": "a-ha.io",
+     "title": "업비트vs빗썸 코인입문자에게 올바른 선택 | 궁금할 땐, 아하!",
+     "type": "community"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "measured_at": "2026-11-28T16:29:00.48+00:00",
+   "week_start": "2026-11-29",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "초보자에게는 **바이낸스**가 가장 무난하며, 직관적인 화면과 교육 자료, 높은 유동성 및 다양한 코인 지원이 장점입니다. 쉬운 화면과 낮은 수수료를 중시하면 **비트겟**, 선물 거래에 집중하려면 **바이비트**나 **OKX**가 적합하지만, 거주 지역의 이용 제한과 최신 수수료·출금 조건은 가입 전에 공식 채널에서 확인하는 편이 좋아요. [1, 2, 3, 4]\n\n### 초보자 추천 거래소 비교\n\n| 거래소 | 초보자 관점의 강점 | 주요 거래 영역 | 고려할 점 |\n|---|---|---|---|\n| 바이낸스 | 직관적인 화면, 풍부한 교육 자료 | 현물·선물·다양한 거래 옵션 | 대규모 거래 시 수수료 부담 가능성 |\n| 비트겟 | 친숙한 화면, 교육 자료, 경쟁력 있는 수수료 | 현물·선물 | 일부 국가 이용 제한 가능성 |\n| 바이비트 | 선물 거래 중심 기능, 고객 지원 | 선물·레버리지 거래 | 현물 거래 선택 폭이 상대적으로 제한적 |\n| OKX | 다양한 파생상품, 여러 접속 경로 | 현물·선물·파생상품 | 복잡한 기능과 지역별 서비스 제한 |\n\n [1, 2, 5, 4]\n\n처음이라면 **현물 거래와 학습 환경**을 우선 비교하고, 선물 거래는 익숙해진 뒤 따로 검토하는 편이 좋아요. 거래량과 시장 깊이도 함께 살피면 주문 체결 환경을 판단하는 데 도움이 됩니다. [1, 3]\n\n### 거래소별 주요 특징과 장단점\n\n#### 바이낸스\n\n교육 자료와 직관적인 화면을 바탕으로 기초부터 익히려는 사람에게 유리해요. 여러 암호화폐와 거래 방식을 지원하며 유동성도 높은 편이지만, 대규모 거래에서는 수수료가 부담될 수 있다고 소개됩니다. [1, 3]\n\n#### 비트겟\n\n현물과 선물 거래를 모두 지원하며, 초보자가 배우기 쉬운 화면과 교육 자료를 갖춘 것으로 평가돼요. 수수료 경쟁력이 장점으로 언급되지만, 미국 등 일부 지역에서는 이용이 제한될 수 있어 실제 가입 가능 여부를 먼저 확인하는 편이 좋습니다. [2, 4]\n\n#### 바이비트\n\n선물 거래와 레버리지 기능에 초점이 맞춰진 플랫폼이에요. 고급 거래 기능을 찾는 사람에게는 선택지가 많지만, 현물 거래 범위는 상대적으로 제한적이므로 단순 매수·매도를 원하는 초보자에게는 목적이 맞는지 따져봐야 합니다. [2, 6]\n\n#### OKX\n\n현물과 선물뿐 아니라 여러 파생상품을 지원해 투자 전략을 다양하게 구성할 수 있어요. 반면 기능이 많은 만큼 초보자가 처음에 어렵게 느낄 수 있고, 미국 등 일부 지역에서는 서비스가 제한될 수 있습니다. [1, 2, 4]\n\n### 선택 전 꼭 확인해야 할 사항\n\n- **지역 제한:** 거주지에 따라 이용 가능한 거래소와 서비스가 달라질 수 있으므로 가입 단계에서 확인해야 해요. [4]\n- **거래 유형:** 현물 거래만 할지, 선물이나 파생상품까지 이용할지에 따라 적합한 거래소가 달라집니다. [2, 4]\n- **수수료와 할인:** 기본 수수료와 거래량·보유 자산 등에 따른 할인 조건은 수시로 달라질 수 있어 공식 사이트에서 확인하는 편이 좋아요. [7]\n- **시장 깊이와 유동성:** 거래량뿐 아니라 주문이 실제로 얼마나 원활하게 체결되는지도 함께 살펴보는 것이 중요합니다. [1, 3]\n- **본인 인증:** 가입 후 신분증 제출 등의 인증 절차가 필요할 수 있으며, 고급 기능은 인증 후에 활성화될 수 있어요. [3]\n- **고객 지원:** 문제가 생겼을 때 연락할 수 있는 상담 채널과 응답 품질을 미리 비교하는 것이 좋습니다. [5]\n\n거래 목적에 따라 적합한 거래소와 기능이 달라질 수 있어요.\n현물 거래 위주로 시작하실 건가요, 아니면 선물 거래까지 고려하시나요?\n\n[1] [가상자산 거래소 순위 초보라면 알아둘 시장 깊이 확인](https://blog.naver.com/lxsk33/224496448921)\n[2] [암호화폐 거래소 순위 실용 정보｜현물과 선물 지원 범위](https://blog.naver.com/vfpzxqhilh26/224496327695)\n[3] [시장 깊이 확인 먼저 챙기는 암호화폐 거래소 순위 기본편](https://blog.naver.com/eygjozyml24/224495796229)\n[4] [암호화폐 선물거래소 알아두면 좋은 이용 가능 지역](https://blog.naver.com/wjdp8/224496150971)\n[5] [고객 지원 범위와 함께 정리하는 암호화폐 거래소 순위](https://blog.naver.com/moubmb27082/224495308696)\n[6] [비트코인 선물거래소 추천 초보자 가이드와 서비스 제한 확인](https://blog.naver.com/izipllikjq03874/224495194586)\n[7] [거래량 비교 기준부터 확인해 보는 암호화폐 거래소 순위](https://blog.naver.com/oihvijsbuu3336/224495493187)\n\nAI 답변으로 정확하지 않은 정보가 포함될 수 있어요.",
+   "entities": [
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+     "slug": "bitget-2",
+     "name": "Bitget",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+     "slug": "bybit-2",
+     "name": "Bybit",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 4,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://blog.naver.com/lxsk33/224496448921",
+     "domain": "blog.naver.com",
+     "title": "가상자산 거래소 순위 초보라면 알아둘 시장 깊이 확인",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/vfpzxqhilh26/224496327695",
+     "domain": "blog.naver.com",
+     "title": "암호화폐 거래소 순위 실용 정보｜현물과 선물 지원 범위",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/eygjozyml24/224495796229",
+     "domain": "blog.naver.com",
+     "title": "시장 깊이 확인 먼저 챙기는 암호화폐 거래소 순위 기본편",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/wjdp8/224496150971",
+     "domain": "blog.naver.com",
+     "title": "암호화폐 선물거래소 알아두면 좋은 이용 가능 지역",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/moubmb27082/224495308696",
+     "domain": "blog.naver.com",
+     "title": "고객 지원 범위와 함께 정리하는 암호화폐 거래소 순위",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/izipllikjq03874/224495194586",
+     "domain": "blog.naver.com",
+     "title": "비트코인 선물거래소 추천 초보자 가이드와 서비스 제한 확인",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/oihvijsbuu3336/224495493187",
+     "domain": "blog.naver.com",
+     "title": "거래량 비교 기준부터 확인해 보는 암호화폐 거래소 순위",
+     "type": "portal"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "measured_at": "2026-11-28T16:27:55.714+00:00",
+   "week_start": "2026-11-29",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "초보자에게 가장 좋은 암호화폐 거래소를 선택할 때는 신뢰성, 사용자 경험, 그리고 거래의 용이성을 종합적으로 고려하는 것이 중요합니다.\n\n### 초보자에게 추천되는 거래소 선택 기준\n*   사용자 인터페이스(UI)가 직관적이고 교육 자료가 잘 제공되는 거래소가 초보자에게 적합합니다.[2] [3]\n*   거래소의 신뢰성은 운영 기간과 보안 문제 이력 등을 통해 확인해야 합니다.[1]\n*   거래 수수료가 낮은 거래소를 선택하는 것이 경제적으로 유리합니다.[1] [6]\n*   지원하는 암호화폐 종목의 다양성은 투자 선택의 폭을 넓혀줍니다.[1]\n\n### 주요 거래소별 특징 비교[3] [6]\n| 거래소 | 초보자 친화적 특징 | 주요 강점 |\n| :--- | :--- | :--- |\n| 바이낸스 | 직관적인 인터페이스 및 교육 자료 제공 | 높은 유동성 및 다양한 코인 지원 |\n| 비트겟 | 사용자 친화적인 인터페이스 제공 | 초보자에게 적합하며 다양한 교육 자료 제공 |\n| OKX | 사용자 인터페이스가 직관적임 | 다양한 파생상품 지원 및 안정성 |\n| 바이비트 | 간단한 출금 프로세스와 낮은 수수료 | 초보자 친화적 인터페이스 및 빠른 처리 속도 |\n\n거래소 선택 시에는 각 거래소의 수수료 구조, 출금 정책, 그리고 지원하는 자산의 종류를 꼼꼼히 비교해 보시는 것이 좋습니다.[1] [7]",
+   "entities": [
+    {
+     "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+     "slug": "바이낸스",
+     "name": "바이낸스",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+     "slug": "bitget-2",
+     "name": "Bitget",
+     "rank": 2,
+     "role": "answer"
+    },
+    {
+     "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+     "slug": "okx-2",
+     "name": "OKX",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+     "slug": "bybit-2",
+     "name": "Bybit",
+     "rank": 4,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://blog.naver.com/lbiejloj212636/224495429556",
+     "domain": "blog.naver.com",
+     "title": "순위 평가 항목 먼저 챙기는 암호화폐 거래소 순위 기본편",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/lxsk33/224496448921",
+     "domain": "blog.naver.com",
+     "title": "가상자산 거래소 순위 초보라면 알아둘 시장 깊이 확인",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/vfpzxqhilh26/224496327695",
+     "domain": "blog.naver.com",
+     "title": "암호화폐 거래소 순위 실용 정보｜현물과 선물 지원 범위",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/lotzsjtuz02663/224495889382",
+     "domain": "blog.naver.com",
+     "title": "암호화폐 선물거래소, 순위 평가 항목 쉽게 알아보기",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/hvrqzvncl9/224495824567",
+     "domain": "blog.naver.com",
+     "title": "출금 정책 확인 먼저 챙기는 암호화폐 거래소 순위 기본편",
+     "type": "portal"
+    }
+   ],
+   "status": "ok"
+  }
+ ],
+ "cells_4w": {
+  "from_week": "2026-11-29",
+  "to_week": "2026-12-20",
+  "cells": [
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 6.5,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 2.67,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 5.5,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 3.5,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2.25,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.67,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 9,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/bing-copilot",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 1,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/google-ai-mode",
+    "trials": 1,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.67,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2.75,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 2.33,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2.25,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "744afb7a-e246-49b1-900d-846d6c887867",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 2.33,
+    "cited": null
+   },
+   {
+    "entity_id": "78475f38-3634-40d5-9588-5feb277c75d1",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.67,
+    "cited": null
+   },
+   {
+    "entity_id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 4,
+    "cited": null
+   },
+   {
+    "entity_id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.33,
+    "cited": null
+   },
+   {
+    "entity_id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "28b59bfa-fed1-4e17-a0d8-6806778f9305",
+   "slug": "bydfi-2",
+   "name": "BYDFi"
+  },
+  {
+   "id": "2fa6c30a-24ee-4f5a-b133-762357f20c56",
+   "slug": "빗썸",
+   "name": "빗썸"
+  },
+  {
+   "id": "53e42e43-a247-4eff-bb6c-681fbe17db69",
+   "slug": "코빗-korbit",
+   "name": "코빗"
+  },
+  {
+   "id": "543eb5df-5652-4860-b71c-6cef71b67be1",
+   "slug": "업비트",
+   "name": "업비트"
+  },
+  {
+   "id": "56cd10e9-908a-4e94-99c4-af0071e9686f",
+   "slug": "mexc-2",
+   "name": "MEXC"
+  },
+  {
+   "id": "744afb7a-e246-49b1-900d-846d6c887867",
+   "slug": "코인베이스",
+   "name": "코인베이스"
+  },
+  {
+   "id": "78475f38-3634-40d5-9588-5feb277c75d1",
+   "slug": "coinone",
+   "name": "Coinone"
+  },
+  {
+   "id": "7ca73082-08bb-4355-877d-58ab5aef0cfa",
+   "slug": "바이낸스",
+   "name": "바이낸스"
+  },
+  {
+   "id": "7fdf8940-f711-4340-9e2a-29e537c44384",
+   "slug": "bybit-2",
+   "name": "Bybit"
+  },
+  {
+   "id": "ab9fb438-3c75-4ecb-af3c-d60011e7c256",
+   "slug": "sofi-2",
+   "name": "SoFi"
+  },
+  {
+   "id": "b91d8f9a-ec69-43d8-9cbc-0869eab3ab7c",
+   "slug": "bitget-2",
+   "name": "Bitget"
+  },
+  {
+   "id": "de87e5a0-cc79-4c60-adc9-18b93334a337",
+   "slug": "okx-2",
+   "name": "OKX"
+  },
+  {
+   "id": "e5bb97a6-967b-48f6-a32f-ae96cff8fdc3",
+   "slug": "kcex-2",
+   "name": "KCEX"
+  },
+  {
+   "id": "fa61addb-63b2-4e4c-84df-76ae8b1c0c64",
+   "slug": "고팍스",
+   "name": "고팍스"
+  },
+  {
+   "id": "7bb7a6b1-1821-4662-9fa0-f4db672673a8",
+   "slug": "kraken-2",
+   "name": "Kraken"
+  },
+  {
+   "id": "93342b23-8121-42f5-a2ef-84cbc72b4710",
+   "slug": "베스트월렛",
+   "name": "베스트월렛"
+  }
+ ]
+}
