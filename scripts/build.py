@@ -1,3 +1,4 @@
+import re
 import datetime, html, json, os, pathlib, shutil, urllib.parse
 from PIL import Image, ImageDraw, ImageFont
 
@@ -64,7 +65,7 @@ for slug in latest["slugs"]:
             ent = ents.setdefault(x["name"], {"name": x["name"], "slug": x["slug"], "id": x["id"], "st": st, "seen": [], "cells": {}})
             ent["seen"].append({"q": slug, "qtext": d["question"]["text"], "model": models[r["model_id"]]["name"], "rank": x["rank"]})
             ent["cells"][slug] = cells.get(x["id"], [])
-        answers.append({"model": models[r["model_id"]]["name"], "status": r["status"], "items": items,
+        answers.append({"model": models[r["model_id"]]["name"], "status": r["status"], "items": items, "text": r.get("response_text") or "",
                         "measured": r.get("measured_at") or "", "citations": r.get("citations") or []})
     questions.append({"slug": slug, "text": d["question"]["text"], "answers": answers,
                       "window": d.get("cells_4w", {})})
@@ -417,10 +418,7 @@ def finding_lines():
     return "".join(lines)
 
 
-def picker():
-    labels = "".join(f'<label><input type="checkbox" value="{e(x["name"])}"><span>{e(x["name"])}</span></label>' for x in ENT)
-    data = [{"n": x["name"], "k": x["st"]["kind"], "u": "e/" + urllib.parse.quote(x["slug"]) + "/",
-             "r": (x["st"]["reg"] or {}).get("corporation", ""), "b": (x["st"]["reg"] or {}).get("business_no", ""), "c": len(x["seen"])} for x in ENT]
+def name_words():
     ko = {k: v for k, v in json.loads((ROOT / "data/names-ko.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
     known = {}
     for h in HISTORY:
@@ -437,10 +435,69 @@ def picker():
                 table.setdefault(part.strip(), known[r["service"]])
     table.update({t: known[n] for t, n in ko.items() if n in known})
     words = sorted(({"t": t, **v} for t, v in table.items()), key=lambda w: -len(w["t"]))
+    return words
+
+
+def find_names(text):
+    low, hits = text.lower(), []
+    for w in name_words():
+        t, i = w["t"].lower(), 0
+        while (i := low.find(t, i)) >= 0:
+            if not any(i < h[1] and i + len(t) > h[0] for h in hits):
+                hits.append((i, i + len(t), w))
+            i += len(t)
+    return sorted(hits, key=lambda h: h[0])
+
+
+def sample_answer():
+    best = None
+    for q in questions:
+        for a in q["answers"]:
+            plain = re.sub(r"[*#`]+", "", a["text"]).replace("\n", " ")
+            plain = re.sub(r"\s+", " ", plain).strip()
+            cut = plain[:230]
+            end = max(cut.rfind("다. "), cut.rfind("요. "))
+            cut = cut[:end + 2] if end > 60 else cut
+            hits = find_names(cut)
+            kinds = {h[2]["k"] for h in hits}
+            score = (len({"on", "off"} & kinds), len({h[2]["n"] for h in hits}))
+            if best is None or score > best[0]:
+                best = (score, q, a, cut, hits)
+    return {"q": best[1], "model": best[2]["model"], "text": best[3], "hits": best[4]}
+
+
+def sample_block():
+    sm = sample_answer()
+    out, pos = "", 0
+    for s0, e0, w in sm["hits"]:
+        out += e(sm["text"][pos:s0]) + f'<mark class="m-{w["k"]}" title="{LABEL[w["k"]]}">{e(sm["text"][s0:e0])}<sup>{MARK[w["k"]]}</sup></mark>'
+        pos = e0
+    out += e(sm["text"][pos:])
+    names = list({h[2]["n"]: h[2] for h in sm["hits"]}.values())
+    on = [w for w in names if w["k"] == "on"]
+    rows = "".join(
+        f'<div class="row"><div><b>{e(w["n"])}</b><small>'
+        + (f'{e(w.get("r", ""))} · ' if w.get("r") else "")
+        + (f'<a href="{gr_e(ents[w["n"]]["slug"])}">GenRank.com에서 이 거래소 보기</a> · <a href="e/{urllib.parse.quote(ents[w["n"]]["slug"])}/">입금 전 확인 항목</a>' if w["n"] in ents else "신고 명부에서 찾은 이름")
+        + f'</small></div><div class="k-{w["k"]}">{MARK[w["k"]]} {LABEL[w["k"]]}</div></div>' for w in names)
+    return f"""<h2 id="sample">이번 주 실제 AI 답 하나를 대조하면</h2>
+<p class="note">{e(sm["model"])}이 「<a href="{gr_q(sm["q"]["slug"])}">{e(sm["q"]["text"])}</a>」에 한 답의 앞부분입니다. <a href="{gr_q(sm["q"]["slug"])}">GenRank.com에서 답 원문 보기</a> · {week_label()}</p>
+<p class="verdictline"><b>이 답에 나온 거래소 {len(names)}곳 중 {len(on)}곳이 신고 명부에 있습니다.</b></p>
+<div class="quoted">{out}</div>
+{rows}
+"""
+
+
+def picker():
+    labels = "".join(f'<label><input type="checkbox" value="{e(x["name"])}"><span>{e(x["name"])}</span></label>' for x in ENT)
+    data = [{"n": x["name"], "k": x["st"]["kind"], "u": "e/" + urllib.parse.quote(x["slug"]) + "/",
+             "g": gr_e(x["slug"]), "r": (x["st"]["reg"] or {}).get("corporation", ""), "b": (x["st"]["reg"] or {}).get("business_no", ""), "c": len(x["seen"])} for x in ENT]
+    words = name_words()
+    sample = sample_answer()
     return f"""<h2 id="mine" class="first">내가 받은 AI 답 대조하기</h2>
 <p class="note">AI에게 받은 답을 통째로 붙여 넣으면, 그 글 안의 거래소 이름을 찾아 명부에 있는 곳과 없는 곳을 표시합니다. 붙여 넣은 글은 이 기기 밖으로 나가지 않습니다.</p>
 <div class="paste"><textarea id="ans" rows="4" placeholder="예: 초보자에게는 업비트와 빗썸이 무난하고, 수수료를 아끼려면 바이낸스나 OKX도..." aria-label="AI에게 받은 답 붙여 넣기"></textarea>
-<div class="acts"><button class="btn" id="clip">복사해 둔 AI 답 붙여 넣기</button><button class="btn line" id="demo">예시 답으로 해 보기</button></div></div>
+<div class="acts"><button class="btn" id="clip">복사해 둔 AI 답 붙여 넣기</button><button class="btn line" id="demo">이번 주 실제 AI 답으로 해 보기</button></div></div>
 <div id="marked" aria-live="polite" hidden></div>
 <p class="note">이름을 직접 눌러도 됩니다. 대조 결과가 바로 아래에 쌓이고, 주소를 복사해 두면 같은 확인서가 다시 열립니다.</p>
 <div class="pick" id="pick">{labels}</div>
@@ -464,11 +521,11 @@ const R={json.dumps([{"s": r["service"], "c": r["corporation"], "b": r["business
 const X={json.dumps([{"s": r["service"], "c": r["corporation"]} for r in registry["lapsed"]], ensure_ascii=False)};
 const EMPTY=document.getElementById('slip').innerHTML,HINT=document.getElementById('found').innerHTML;
 const esc=t=>t.replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
-const W={json.dumps(words, ensure_ascii=False)};
+const W={json.dumps(words, ensure_ascii=False)},SAMPLE={json.dumps(sample['text'], ensure_ascii=False)};
 const pick=document.getElementById('pick'),slip=document.getElementById('slip'),copy=document.getElementById('copy'),acts=document.getElementById('acts'),bar=document.getElementById('bar'),rt=document.getElementById('reasktext');let cur=[];
 function draw(){{const on=[...pick.querySelectorAll('input:checked')].map(i=>i.value);
  const rows=D.filter(d=>on.includes(d.n));
- slip.innerHTML=rows.map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{d.n}}</b></a><small>${{d.k==='off'?'신고 명부 28개사에 같은 이름 없음':d.r+' · 사업자등록번호 '+d.b}}</small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`).join('')
+ slip.innerHTML=rows.map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{d.n}}</b></a><small>${{d.k==='off'?'신고 명부 28개사에 같은 이름 없음':d.r+' · 사업자등록번호 '+d.b}} · <a href="${{d.g}}">GenRank.com 원문</a></small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`).join('')
   +(rows.length?'':EMPTY)+(rows.length?`<div class="row"><div><b>${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 명부에 있습니다</b><small>이름을 누르면 입금 전 확인 항목으로 이어집니다</small></div></div>`:'');
  acts.hidden=!rows.length;cur=rows;bar.hidden=!rows.length;bar.textContent=rows.length?`고른 ${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 신고 명부에 있음 · 확인서 보기`:'';rt.hidden=true;history.replaceState(null,'',rows.length?'#mine='+encodeURIComponent(on.join(',')):location.pathname);}}
 pick.addEventListener('change',draw);
@@ -482,7 +539,7 @@ function scan(){{const text=ans.value;if(text.trim().length<2){{marked.hidden=tr
  const have=names.map(w=>w.n);pick.querySelectorAll('input').forEach(i=>i.checked=have.includes(i.value));draw();pick.dispatchEvent(new Event('change'));}}
 let st;ans.addEventListener('input',()=>{{clearTimeout(st);st=setTimeout(scan,250);}});
 document.getElementById('clip').addEventListener('click',async e=>{{try{{const t=await navigator.clipboard.readText();if(!t.trim()){{e.target.textContent='복사해 둔 글이 없습니다';return;}}ans.value=t;scan();}}catch(_){{e.target.textContent='위 칸을 길게 눌러 붙여 넣으세요';ans.focus();}}}});
-document.getElementById('demo').addEventListener('click',()=>{{ans.value='처음이라면 업비트나 빗썸처럼 원화 입금이 되는 곳이 편합니다. 수수료를 아끼려면 바이낸스, OKX, 바이비트를 많이 쓰고, 미국 거래소로는 코인베이스와 크라켄이 있습니다. 코빗과 코인원도 살펴보세요.';scan();}});
+document.getElementById('demo').addEventListener('click',()=>{{ans.value=SAMPLE;scan();}});
 const qi=document.getElementById('q'),found=document.getElementById('found');
 qi.addEventListener('input',()=>{{const q=qi.value.trim().toLowerCase();
  if(q.length<2){{found.innerHTML=HINT;return;}}
@@ -520,6 +577,7 @@ def build_index():
     body = f"""<h1>AI가 추천한 코인 거래소, 신고 명부에 있습니까</h1>
 <p class="lead">AI에게 받은 답을 붙여 넣으면, 그 안의 거래소가 금융정보분석원 신고 명부에 있는지 바로 표시합니다. 가입하고 돈을 넣기 전에 여는 대조표입니다.</p>
 {picker()}
+{sample_block()}
 <h2>이번 주 AI 여섯 곳은</h2>
 <p>거래소를 댄 {TOTAL}번 중 <b class="offtext">{OFF}번</b>은 신고 명부에서 확인되지 않는 곳이었고, 답에 붙인 출처 {cite_summary(WEEK)["total"]}개 중 금융정보분석원을 가리킨 것은 {cite_summary(WEEK)["reg"]}개였습니다. <a href="week/">이번 주 대조 결과 전체 보기</a></p>
 <h2>매주 다시 대조합니다</h2>
