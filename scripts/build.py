@@ -234,6 +234,7 @@ header.top a.home{font-weight:800;font-size:18px;text-decoration:none;letter-spa
 header.top span{font-size:13px;color:var(--sub);text-align:right}
 h1{font-size:30px;line-height:1.28;letter-spacing:-.02em;margin:34px 0 12px;font-weight:800}
 h2.first{margin-top:22px}
+.offtext{color:var(--off)}
 h2{font-size:20px;letter-spacing:-.01em;margin:44px 0 6px;font-weight:800}
 h3{font-size:16px;margin:28px 0 0;font-weight:700}
 p{margin:10px 0}
@@ -519,6 +520,19 @@ def build_index():
     body = f"""<h1>AI가 추천한 코인 거래소, 신고 명부에 있습니까</h1>
 <p class="lead">AI에게 받은 답을 붙여 넣으면, 그 안의 거래소가 금융정보분석원 신고 명부에 있는지 바로 표시합니다. 가입하고 돈을 넣기 전에 여는 대조표입니다.</p>
 {picker()}
+<h2>이번 주 AI 여섯 곳은</h2>
+<p>거래소를 댄 {TOTAL}번 중 <b class="offtext">{OFF}번</b>은 신고 명부에서 확인되지 않는 곳이었고, 답에 붙인 출처 {cite_summary(WEEK)["total"]}개 중 금융정보분석원을 가리킨 것은 {cite_summary(WEEK)["reg"]}개였습니다. <a href="week/">이번 주 대조 결과 전체 보기</a></p>
+<h2>매주 다시 대조합니다</h2>
+<p>고른 거래소는 이 기기에 기억해 둡니다. 다음에 열면 그대로 불러와, 그 사이 명부 대조 결과가 바뀐 곳과 AI 답에서 빠진 곳을 먼저 알려 줍니다. 신고 명부는 매달 새 기준일로 올라오니 <a href="reminder.ics">매달 초 확인 일정을 캘린더에 넣어</a> 두세요.</p>
+<p>GenRank.com은 일요일마다 같은 질문을 다시 묻습니다. AI의 추천이 바뀌면 이 표도 바뀝니다. <a href="feed.xml">주간 결과 피드</a>를 구독하면 새 주 결과를 받아 볼 수 있습니다.</p>
+"""
+    return page("", f"{NAME}: AI가 추천한 코인 거래소, 신고 명부에 있습니까",
+                f"AI 여섯 곳이 거래소를 댄 {TOTAL}번 중 {OFF}번은 금융정보분석원 신고 명부에서 확인되지 않았습니다. {week_label()}.", body, 0, "index")
+
+def build_week():
+    q = questions[0]
+    body = f"""<h1>이번 주 AI 여섯 곳의 답을 신고 명부와 대조한 결과</h1>
+<p class="lead">{week_label()}. 내가 받은 답을 대조하려면 <a href="../#mine">첫 화면의 붙여 넣는 칸</a>을 씁니다.</p>
 <h2>이번 주 AI 여섯 곳의 답을 대조한 결과</h2>
 <div class="count">
 <div><b>{TOTAL}</b><span>AI 여섯 곳이 질문 {len(questions)}개에 거래소를 댄 횟수</span></div>
@@ -530,20 +544,18 @@ def build_index():
 <ul>{finding_lines()}</ul>
 <h2>질문별 대조표</h2>
 <p class="note">오른쪽 숫자는 그 질문에서 AI가 거래소를 댄 횟수와, 그중 명부에서 확인되지 않은 횟수입니다.</p>
-{q_nav(0)}
+{q_nav(1)}
 <h2>{e(q["text"])}</h2>
 <p class="note"><a href="{gr_q(q["slug"])}">GenRank.com에서 이 질문의 답 원문 보기</a> · {week_label()}</p>
-{answers_block(q, 0)}
+{answers_block(q, 1)}
 <h2 id="cites">AI는 무엇을 보고 답했나</h2>
 {cites_block()}
 <h2 id="weeks">지난주와 달라진 것</h2>
 {history_block()}
-<h2>매주 다시 대조합니다</h2>
-<p>고른 거래소는 이 기기에 기억해 둡니다. 다음에 열면 그대로 불러와, 그 사이 명부 대조 결과가 바뀐 곳과 AI 답에서 빠진 곳을 먼저 알려 줍니다. 신고 명부는 매달 새 기준일로 올라오니 <a href="reminder.ics">매달 초 확인 일정을 캘린더에 넣어</a> 두세요.</p>
-<p>GenRank.com은 일요일마다 같은 질문을 다시 묻습니다. AI의 추천이 바뀌면 이 표도 바뀝니다. <a href="feed.xml">주간 결과 피드</a>를 구독하면 새 주 결과를 받아 볼 수 있습니다.</p>
 """
-    return page("", f"{NAME}: AI가 추천한 코인 거래소, 신고 명부에 있습니까",
-                f"AI 여섯 곳이 거래소를 댄 {TOTAL}번 중 {OFF}번은 금융정보분석원 신고 명부에서 확인되지 않았습니다. {week_label()}.", body, 0, "index")
+    return page("week/", f"{week_label()} AI 추천 거래소 대조 결과: {TOTAL}번 중 {OFF}번은 신고 명부 밖",
+                f"AI 여섯 곳이 질문 {len(questions)}개에 댄 거래소 {TOTAL}번을 금융정보분석원 신고 명부와 대조한 주간 결과, AI가 붙인 출처 집계, 지난주와 달라진 것.", body, 1, "week")
+
 
 
 def build_question(q):
@@ -667,7 +679,8 @@ def main():
     OUT.mkdir()
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
     foot = f"출처: GenRank.com {week_label()} · 금융정보분석원 {kdate(AS_OF)} 기준"
-    urls = [build_index()]
+    urls = [build_index(), build_week()]
+    og("week", f"{week_label()} 대조 결과", [f"출처 {cite_summary(WEEK)['total']}개 중", f"금융정보분석원은 {cite_summary(WEEK)['reg']}개"], foot, True)
     og("index", "AI 여섯 곳이 거래소를 댄 횟수", [f"{TOTAL}번 중 {OFF}번은", "신고 명부에 없는 곳"], foot, True)
     for q in questions:
         urls.append(build_question(q))
