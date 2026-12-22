@@ -233,6 +233,7 @@ mark sup{font-size:10px;margin-left:2px}
 header.top a.home{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
 header.top span{font-size:13px;color:var(--sub);text-align:right}
 h1{font-size:30px;line-height:1.28;letter-spacing:-.02em;margin:34px 0 12px;font-weight:800}
+h2.first{margin-top:22px}
 h2{font-size:20px;letter-spacing:-.01em;margin:44px 0 6px;font-weight:800}
 h3{font-size:16px;margin:28px 0 0;font-weight:700}
 p{margin:10px 0}
@@ -435,7 +436,7 @@ def picker():
                 table.setdefault(part.strip(), known[r["service"]])
     table.update({t: known[n] for t, n in ko.items() if n in known})
     words = sorted(({"t": t, **v} for t, v in table.items()), key=lambda w: -len(w["t"]))
-    return f"""<h2 id="mine">AI가 나에게 권한 곳 대조하기</h2>
+    return f"""<h2 id="mine" class="first">내가 받은 AI 답 대조하기</h2>
 <p class="note">AI에게 받은 답을 통째로 붙여 넣으면, 그 글 안의 거래소 이름을 찾아 명부에 있는 곳과 없는 곳을 표시합니다. 붙여 넣은 글은 이 기기 밖으로 나가지 않습니다.</p>
 <div class="paste"><textarea id="ans" rows="4" placeholder="예: 초보자에게는 업비트와 빗썸이 무난하고, 수수료를 아끼려면 바이낸스나 OKX도..." aria-label="AI에게 받은 답 붙여 넣기"></textarea>
 <div class="acts"><button class="btn" id="clip">복사해 둔 AI 답 붙여 넣기</button><button class="btn line" id="demo">예시 답으로 해 보기</button></div></div>
@@ -516,14 +517,15 @@ copy.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeTex
 def build_index():
     q = questions[0]
     body = f"""<h1>AI가 추천한 코인 거래소, 신고 명부에 있습니까</h1>
-<p class="lead">처음 코인을 사려고 AI에게 거래소를 물어본 날, 가입하고 돈을 넣기 전에 여는 대조표입니다. AI 여섯 곳의 답에 나온 거래소를 금융정보분석원 신고 명부와 한 곳씩 맞춰 봅니다.</p>
+<p class="lead">AI에게 받은 답을 붙여 넣으면, 그 안의 거래소가 금융정보분석원 신고 명부에 있는지 바로 표시합니다. 가입하고 돈을 넣기 전에 여는 대조표입니다.</p>
+{picker()}
+<h2>이번 주 AI 여섯 곳의 답을 대조한 결과</h2>
 <div class="count">
 <div><b>{TOTAL}</b><span>AI 여섯 곳이 질문 {len(questions)}개에 거래소를 댄 횟수</span></div>
 <div class="off"><b>{OFF}</b><span>그중 신고 명부에서 확인되지 않은 횟수</span></div>
 <div><b>{len(ON_NAMES)}/{len(ENT)}</b><span>나온 거래소 중 명부에 있는 곳</span></div>
 </div>
 <p class="note">{week_label()}, <a href="{GENRANK}/c/{CATEGORY}">GenRank.com 암호화폐 거래소</a> 질문 {len(questions)}개의 답 {ANSWERS}개를 셌습니다.</p>
-{picker()}
 <h2>이번 주에 찾은 것</h2>
 <ul>{finding_lines()}</ul>
 <h2>질문별 대조표</h2>

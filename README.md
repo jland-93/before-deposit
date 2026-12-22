@@ -119,6 +119,12 @@ python -m http.server 8000 --directory site
 - 기기 설정을 따르는 어두운 화면(`prefers-color-scheme`)
 - 홈 화면에 추가할 수 있게 `manifest.webmanifest` 와 아이콘
 
+## 검사
+
+`python -m unittest scripts/test_site.py -v` 가 빌드한 `site/` 를 검사합니다. 화면마다 제목, 설명, 미리보기 그림이 서로 다른지, 모든 화면에 출처와 측정 주, GenRank.com 원 페이지 링크가 있는지, 사이트맵이 모든 화면을 담는지, 키와 noindex 가 없는지, 휴대폰 배치 규칙과 빈 결과 안내가 남아 있는지 봅니다. 배포 워크플로가 배포 전에 이 검사를 돌립니다.
+
+화면을 왜 이렇게 정했는지는 [docs/design.md](docs/design.md) 에 적었습니다.
+
 ## 주소
 
 | 주소 | 내용 |

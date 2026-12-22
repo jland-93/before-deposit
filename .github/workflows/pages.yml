@@ -38,6 +38,8 @@ jobs:
       - env:
           SITE_URL: https://jland-93.github.io/before-deposit
         run: python scripts/build.py
+      - name: 빌드 결과 검사
+        run: python -m unittest scripts/test_site.py -v
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
