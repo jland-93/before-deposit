@@ -35,6 +35,8 @@ jobs:
           git add data/genrank
           git diff --cached --quiet || git commit -m "data: GenRank.com 새 주 결과"
           git push
+      - name: 데이터 계약 검사
+        run: python -m unittest scripts/test_data.py -v
       - env:
           SITE_URL: https://jland-93.github.io/before-deposit
         run: python scripts/build.py
