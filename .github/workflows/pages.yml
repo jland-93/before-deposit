@@ -1,0 +1,45 @@
+name: weekly-build
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 21 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.3.0
+      - name: GenRank.com 새 주 결과 받기
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python scripts/fetch.py
+      - name: 받은 응답 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/genrank
+          git diff --cached --quiet || git commit -m "data: GenRank.com 새 주 결과"
+          git push
+      - env:
+          SITE_URL: https://jland-93.github.io/before-deposit
+        run: python scripts/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

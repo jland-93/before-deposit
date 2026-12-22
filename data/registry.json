@@ -1,0 +1,273 @@
+{
+ "as_of": "2026-11-30",
+ "source": "금융정보분석원 가상자산사업자 신고에 관한 정보공개 현황",
+ "source_url": "https://www.kofiu.go.kr/kor/notification/notice.do",
+ "registered": [
+  {
+   "no": 1,
+   "service": "업비트",
+   "corporation": "두나무 주식회사",
+   "business_no": "119-86-54968",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 2,
+   "service": "디지털엑스",
+   "corporation": "디지털엑스 주식회사",
+   "business_no": "220-88-61399",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 3,
+   "service": "코인원",
+   "corporation": "주식회사 코인원",
+   "business_no": "261-81-07437",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 4,
+   "service": "빗썸",
+   "corporation": "주식회사 빗썸",
+   "business_no": "220-88-71844",
+   "scope": "가 ~ 마"
+  },
+  {
+   "no": 5,
+   "service": "플라이빗",
+   "corporation": "주식회사 한국디지털거래소",
+   "business_no": "194-87-00761",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 6,
+   "service": "고팍스",
+   "corporation": "주식회사 스트리미",
+   "business_no": "432-87-00120",
+   "scope": "가 ~ 마"
+  },
+  {
+   "no": 7,
+   "service": "BTX",
+   "corporation": "차일들리 주식회사",
+   "business_no": "729-86-01268",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 8,
+   "service": "포블",
+   "corporation": "주식회사 포블게이트",
+   "business_no": "136-87-01478",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 9,
+   "service": "코어닥스",
+   "corporation": "㈜코어닥스",
+   "business_no": "894-86-01183",
+   "scope": "가 ~ 마"
+  },
+  {
+   "no": 10,
+   "service": "비블록",
+   "corporation": "주식회사 그레이브릿지",
+   "business_no": "155-86-01720",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 11,
+   "service": "크립토닷컴",
+   "corporation": "주식회사 포리스닥스코리아리미티드",
+   "business_no": "885-88-00694",
+   "scope": "가 ~ 마"
+  },
+  {
+   "no": 12,
+   "service": "빗크몬",
+   "corporation": "주식회사 골든퓨쳐스",
+   "business_no": "791-81-00992",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 13,
+   "service": "프라뱅",
+   "corporation": "주식회사 프라뱅",
+   "business_no": "681-81-01205",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 14,
+   "service": "보라비트",
+   "corporation": "주식회사 보라비트",
+   "business_no": "280-88-00977",
+   "scope": "가 ~ 마"
+  },
+  {
+   "no": 15,
+   "service": "코다(KODA)",
+   "corporation": "주식회사 한국디지털에셋",
+   "business_no": "618-81-36254",
+   "scope": "다, 라"
+  },
+  {
+   "no": 16,
+   "service": "케이닥(KDAC)",
+   "corporation": "주식회사 한국디지털자산수탁",
+   "business_no": "809-86-01583",
+   "scope": "다, 라"
+  },
+  {
+   "no": 17,
+   "service": "오하이월렛",
+   "corporation": "주식회사 헥토월렛원",
+   "business_no": "636-88-00831",
+   "scope": "다, 라"
+  },
+  {
+   "no": 18,
+   "service": "오아시스거래소",
+   "corporation": "㈜가디언홀딩스",
+   "business_no": "826-81-00997",
+   "scope": "가 ~ 마"
+  },
+  {
+   "no": 19,
+   "service": "커스텔라",
+   "corporation": "주식회사 마인드시프트",
+   "business_no": "634-86-01747",
+   "scope": "다, 라"
+  },
+  {
+   "no": 20,
+   "service": "인피닛블록",
+   "corporation": "주식회사 인피닛블록",
+   "business_no": "306-88-02374",
+   "scope": "다, 라"
+  },
+  {
+   "no": 21,
+   "service": "디에스알브이랩스",
+   "corporation": "㈜디에스알브이랩스",
+   "business_no": "659-87-01307",
+   "scope": "다, 라"
+  },
+  {
+   "no": 22,
+   "service": "비댁스",
+   "corporation": "비댁스 주식회사",
+   "business_no": "376-88-02126",
+   "scope": "다, 라"
+  },
+  {
+   "no": 23,
+   "service": "INEX(인엑스)",
+   "corporation": "㈜인피니티익스체인지코리아",
+   "business_no": "783-81-02738",
+   "scope": "다 ~ 마"
+  },
+  {
+   "no": 24,
+   "service": "웨이브릿지 프라임",
+   "corporation": "㈜웨이브릿지",
+   "business_no": "767-88-01245",
+   "scope": "나~마"
+  },
+  {
+   "no": 25,
+   "service": "바우맨",
+   "corporation": "㈜해피블록",
+   "business_no": "712-86-02691",
+   "scope": "나~마"
+  },
+  {
+   "no": 26,
+   "service": "로빗",
+   "corporation": "㈜블로세이프",
+   "business_no": "741-86-02855",
+   "scope": "다, 라"
+  },
+  {
+   "no": 27,
+   "service": "ABC Cloud Wallet",
+   "corporation": "㈜안랩블록체인컴퍼니",
+   "business_no": "411-87-02306",
+   "scope": "다, 라"
+  },
+  {
+   "no": 28,
+   "service": "비트고코리아",
+   "corporation": "비트고코리아㈜",
+   "business_no": "549-88-03024",
+   "scope": "다 ~ 마"
+  }
+ ],
+ "lapsed": [
+  {
+   "service": "지닥(GDAC)",
+   "corporation": "㈜피어테크"
+  },
+  {
+   "service": "프로비트",
+   "corporation": "오션스㈜"
+  },
+  {
+   "service": "후오비코리아",
+   "corporation": "후오비㈜"
+  },
+  {
+   "service": "플랫타익스체인지",
+   "corporation": "㈜플랫타이엑스"
+  },
+  {
+   "service": "한빗코",
+   "corporation": "㈜한빗코코리아"
+  },
+  {
+   "service": "비트레이드",
+   "corporation": "㈜블록체인컴퍼니"
+  },
+  {
+   "service": "코인엔코인",
+   "corporation": "㈜코엔코코리아"
+  },
+  {
+   "service": "캐셔레스트",
+   "corporation": "㈜뉴링크"
+  },
+  {
+   "service": "텐앤텐",
+   "corporation": "㈜텐앤텐"
+  },
+  {
+   "service": "에이프로빗",
+   "corporation": "㈜에이프로코리아"
+  },
+  {
+   "service": "마이키핀월렛",
+   "corporation": "㈜씨피랩스"
+  },
+  {
+   "service": "큐비트",
+   "corporation": "큐비트㈜"
+  },
+  {
+   "service": "카르도",
+   "corporation": "㈜카르도"
+  },
+  {
+   "service": "델리오",
+   "corporation": "㈜델리오"
+  },
+  {
+   "service": "페이코인",
+   "corporation": "PayProtocol AG"
+  },
+  {
+   "service": "코인빗",
+   "corporation": "㈜엑시아소프트"
+  },
+  {
+   "service": "하이퍼리즘",
+   "corporation": "하이퍼리즘 유한책임회사"
+  }
+ ]
+}

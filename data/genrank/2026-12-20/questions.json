@@ -1,0 +1,168 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-22T02:07:17.502Z"
+ },
+ "category": {
+  "key": "services-financial-crypto",
+  "name_ko": "암호화폐 거래소",
+  "name_en": "Crypto Exchanges",
+  "name_ja": "暗号資産取引所",
+  "level": 3,
+  "geo_mode": null,
+  "priority": null,
+  "t": "organization"
+ },
+ "total": 4,
+ "questions": [
+  {
+   "id": "ade487f6-0cf6-4c43-af26-10c571d01557",
+   "slug": "crypto-exchanges-beginners-ko",
+   "text": "초보자에게 가장 좋은 암호화폐 거래소는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 87.5,
+    "search_component": 75,
+    "estimate_component": 100,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:31:21.974+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 1
+    }
+   ],
+   "first_measured_week": "2026-05-17",
+   "weeks_measured": 14,
+   "gate": null
+  },
+  {
+   "id": "e9ab7e5e-e38f-4b44-99f8-d9c59d21244f",
+   "slug": "trusted-cryptocurrency-exchanges-ko",
+   "text": "가장 신뢰받는 암호화폐 거래소는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 54.17,
+    "search_component": 75,
+    "estimate_component": 33.33,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:34:45.451+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-05-17",
+   "weeks_measured": 14,
+   "gate": null
+  },
+  {
+   "id": "9b4c2dff-a3ff-482d-987a-7697704cd5aa",
+   "slug": "crypto-exchanges-have-lowest-fees-ko",
+   "text": "수수료가 가장 낮은 암호화폐 거래소는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 33.34,
+    "search_component": 0,
+    "estimate_component": 66.67,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:30:10.699+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-05-17",
+   "weeks_measured": 14,
+   "gate": null
+  },
+  {
+   "id": "05c20c5f-729a-44ee-a24a-062a0dc10b90",
+   "slug": "financial-crypto-best-general",
+   "text": "코인 거래소 순위 알려줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 0,
+    "search_component": null,
+    "estimate_component": 0,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 4
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  }
+ ]
+}
