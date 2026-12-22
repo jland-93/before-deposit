@@ -78,6 +78,40 @@ ON_NAMES = [x["name"] for x in ENT if x["st"]["kind"] == "on"]
 OFF_ENT = [x for x in ENT if x["st"]["kind"] == "off"]
 
 
+def is_gov(c):
+    return (c.get("domain") or "").endswith((".go.kr", "fss.or.kr"))
+
+
+def is_registry(c):
+    return "kofiu.go.kr" in (c.get("domain") or "")
+
+
+BLOGS = ("blog.naver.com", "tistory.com", "brunch.co.kr", "velog.io", "medium.com")
+
+
+def cite_summary(week):
+    total, gov, reg, blog, doms, per = 0, [], 0, 0, {}, {}
+    for slug in latest["slugs"]:
+        f = ROOT / f"data/genrank/{week}/{slug}.json"
+        if not f.exists():
+            return None
+        d = json.loads(f.read_text(encoding="utf-8"))
+        names = {m["model_id"]: m["name"] for m in d["models"]}
+        for r in d["responses"]:
+            row = per.setdefault(names[r["model_id"]], [0, 0])
+            for c in r.get("citations") or []:
+                total += 1
+                row[0] += 1
+                dom = (c.get("domain") or "").removeprefix("www.").removeprefix("m.")
+                doms[dom] = doms.get(dom, 0) + 1
+                blog += dom.endswith(BLOGS)
+                reg += is_registry(c)
+                if is_gov(c):
+                    gov.append(c)
+                    row[1] += 1
+    return {"week": week, "total": total, "gov": gov, "reg": reg, "blog": blog, "doms": doms, "per": per}
+
+
 def week_summary(week):
     total, off, names = 0, 0, {}
     for slug in latest["slugs"]:
@@ -94,6 +128,7 @@ def week_summary(week):
 
 
 HISTORY = [h for h in (week_summary(w) for w in sorted(latest.get("weeks", [WEEK]))) if h]
+CITES = [c for c in (cite_summary(w) for w in sorted(latest.get("weeks", [WEEK]))) if c]
 STATUS_FILE = ROOT / "data/genrank/status.json"
 FETCH = json.loads(STATUS_FILE.read_text(encoding="utf-8")) if STATUS_FILE.exists() else {"ok": True}
 AGE = (datetime.date.today() - datetime.date.fromisoformat(WEEK)).days
@@ -122,6 +157,33 @@ def history_block():
     lines.append(f'<li>명부에서 확인되지 않은 횟수는 지난주 {prev["off"]}번에서 이번 주 {cur["off"]}번으로 {"늘었습니다" if d > 0 else "줄었습니다" if d < 0 else "그대로입니다"}.</li>')
     rows = "".join(f'<tr><th>{kdate(h["week"])} 주</th><td>{h["total"]}번 댐</td><td class="k-off">{h["off"]}번 명부에 없음</td><td>{round(100 * h["off"] / h["total"]) if h["total"] else 0}%</td></tr>' for h in reversed(HISTORY))
     return f'<ul>{"".join(lines)}</ul><table class="reg hist">{rows}</table><p class="note">같은 질문 {len(questions)}개를 주마다 다시 물은 결과입니다. 주별 원문은 <a href="{GENRANK}/c/{CATEGORY}">GenRank.com 암호화폐 거래소</a>에 있습니다.</p>'
+
+
+def cites_block():
+    c = CITES[-1]
+    if not c["total"]:
+        return '<p class="note">이번 주 답에는 붙은 출처가 없습니다.</p>'
+    all_total, all_gov, all_reg = sum(x["total"] for x in CITES), sum(len(x["gov"]) for x in CITES), sum(x["reg"] for x in CITES)
+    top = sorted(c["doms"].items(), key=lambda kv: (-kv[1], kv[0]))[:6]
+    rows = "".join(f'<tr><th>{e(d)}</th><td>{n}번</td><td>{"금융당국" if d.endswith(".go.kr") else "블로그" if d.endswith(BLOGS) else ""}</td></tr>' for d, n in top)
+    per = "".join(f'<tr><th>{e(m)}</th><td>출처 {t}개</td><td class="{"k-off" if not g else ""}">금융당국 출처 {g}개</td></tr>' for m, (t, g) in c["per"].items())
+    govs = "".join(f'<li><a href="{e(g["url"])}">{e(g.get("domain") or "")}</a></li>' for g in c["gov"])
+    return f"""<p class="lead">AI 여섯 곳이 이번 주 답 {ANSWERS}개에 붙인 출처는 {c["total"]}개입니다. 그중 금융당국 누리집은 {len(c["gov"])}개이고, 신고 명부가 올라오는 금융정보분석원을 가리킨 출처는 {c["reg"]}개입니다. 블로그는 {c["blog"]}개였습니다.</p>
+<p>최근 {len(CITES)}주를 합치면 출처 {all_total}개 중 금융당국은 {all_gov}개, 금융정보분석원은 {all_reg}개입니다. AI가 거래소를 추천하며 붙인 출처에는 신고 명부가 거의 없습니다. 그래서 이 대조표가 명부를 대신 맞춰 봅니다.</p>
+<table class="reg hist">{per}</table>
+<h3>이번 주에 가장 많이 붙은 출처</h3>
+<table class="reg hist">{rows}</table>
+{f'<p class="note">이번 주에 붙은 금융당국 출처:</p><ul>{govs}</ul>' if govs else ''}
+<p class="note">출처 주소와 제목은 GenRank.com이 답마다 기록한 것입니다. 질문별 화면에서 답마다 붙은 출처를 볼 수 있습니다. <a href="{GENRANK}/c/{CATEGORY}">GenRank.com 암호화폐 거래소</a> · {week_label()}</p>"""
+
+
+def cite_details(a):
+    cs = a["citations"]
+    if not cs:
+        return '<details><summary>이 답에는 붙은 출처가 없습니다</summary></details>'
+    g = sum(1 for c in cs if is_gov(c))
+    items = "".join(f'<li><a href="{e(c["url"])}" rel="nofollow noopener">{e((c.get("domain") or "").removeprefix("www."))}</a>{" · 금융당국" if is_gov(c) else ""}</li>' for c in cs)
+    return f'<details><summary>이 답이 붙인 출처 {len(cs)}개, 금융당국 {g}개</summary><ul class="cites">{items}</ul></details>'
 
 
 def rel(depth):
@@ -217,7 +279,9 @@ table.reg th{width:132px;font-weight:400;color:var(--sub)}
 #slip .row>div:last-child{white-space:nowrap}
 .src{border-top:1px solid var(--rule);margin-top:56px;padding-top:16px;font-size:13px;color:var(--sub)}
 .src p{margin:6px 0}
-details{border-bottom:1px solid var(--rule);padding:10px 0}
+details{padding:8px 0 0}
+ul.cites{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--sub);columns:2;column-gap:18px}
+ul.cites li{break-inside:avoid;overflow-wrap:anywhere}
 summary{cursor:pointer;font-size:14px;color:var(--sub)}
 @media (prefers-color-scheme:dark){
  :root{--paper:#14171a;--ink:#f1eee4;--sub:#a3a9ae;--rule:#343a40;--off:#ff8a5c;--band:#1f2428}
@@ -303,7 +367,7 @@ def answers_block(q, depth):
             rows.append(f'<div class="ai"><div class="who">{e(a["model"])}</div><div class="note">이번 주에는 이 AI의 답에서 거래소 이름을 찾지 못했습니다.</div></div>')
             continue
         on = sum(1 for i in a["items"] if i["kind"] == "on")
-        rows.append(f'<div class="ai"><div class="who">{e(a["model"])}<small>{len(a["items"])}곳 중 {on}곳이 명부에 있음</small></div>{rec_list(a["items"], depth)}</div>')
+        rows.append(f'<div class="ai"><div class="who">{e(a["model"])}<small>{len(a["items"])}곳 중 {on}곳이 명부에 있음</small></div><div>{rec_list(a["items"], depth)}{cite_details(a) if depth else ""}</div></div>')
     return f'<div class="ans">{"".join(rows)}</div>'
 
 
@@ -334,6 +398,9 @@ def finding_lines():
         once = [n for n, k in HISTORY[-1]["names"].items() if k == "off" and not any(n in h["names"] for h in HISTORY[:-1])]
         if always:
             lines.append(f'<li>명부에 없는 곳 가운데 {len(always)}곳은 최근 {len(HISTORY)}주 동안 한 주도 빠지지 않고 AI 답에 나왔습니다: {e(", ".join(always))}. 한 번 스치는 이름이 아니라 AI가 꾸준히 대는 이름입니다.{" 이번 주에 처음 나온 곳은 " + e(", ".join(once)) + "입니다." if once else ""}</li>')
+    c = CITES[-1]
+    if c["total"]:
+        lines.insert(0, f'<li>AI가 이번 주 답에 붙인 출처 {c["total"]}개 중 신고 명부가 올라오는 금융정보분석원을 가리킨 것은 {c["reg"]}개입니다. 블로그는 {c["blog"]}개였습니다. <a href="#cites">출처 집계 보기</a></li>')
     top_off = OFF_ENT[0] if OFF_ENT else None
     if top_off:
         firsts = sum(1 for s in top_off["seen"] if s["rank"] == 1)
@@ -355,6 +422,7 @@ def picker():
 <button class="btn line" id="copy">이 확인서 주소 복사</button>
 </div>
 <p class="note" id="reasktext" hidden></p>
+<p class="note" id="back" hidden></p>
 <a id="bar" href="#mine" hidden></a>
 <h3>위 목록에 없는 이름이면 명부에서 바로 찾기</h3>
 <div class="find"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="거래소 이름, 법인명, 사업자등록번호" aria-label="신고 명부에서 찾기"></div>
@@ -383,7 +451,14 @@ qi.addEventListener('input',()=>{{const q=qi.value.trim().toLowerCase();
  const c=D.filter(d=>hit(d.n)&&!R.some(r=>r.b===d.b&&hit(r.s,r.c,r.b))).map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{esc(d.n)}}</b></a><small>이번 주 AI 답에 ${{d.c}}번 나온 이름${{d.b?' · 명부에는 '+esc(d.r)+' ('+d.b+')':''}}</small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`);
  const all=[...a,...b,...c];
  found.innerHTML=all.length?all.join(''):`<p class="empty">「${{esc(qi.value.trim())}}」은(는) 신고 명부 ${{R.length}}개사와 미갱신 ${{X.length}}곳, 이번 주 AI 답 어디에도 없는 이름입니다. 영문 이름이나 법인명으로 다시 찾아보고, 그래도 없으면 <a href="{FIU_URL}">금융정보분석원 명부 원문</a>에서 확인하세요.</p>`;}});
-const m=location.hash.match(/^#mine=(.+)$/);if(m){{const want=decodeURIComponent(m[1]).split(',');pick.querySelectorAll('input').forEach(i=>i.checked=want.includes(i.value));draw();}}
+const WEEK='{WEEK}',back=document.getElementById('back');
+let saved=null;try{{saved=JSON.parse(localStorage.getItem('mine')||'null');}}catch(_){{}}
+const m=location.hash.match(/^#mine=(.+)$/);
+if(m){{const want=decodeURIComponent(m[1]).split(',');pick.querySelectorAll('input').forEach(i=>i.checked=want.includes(i.value));draw();}}
+else if(saved&&saved.names&&saved.names.length){{const have=D.map(d=>d.n),gone=saved.names.filter(n=>!have.includes(n)),chg=saved.names.filter(n=>have.includes(n)&&saved.kinds&&saved.kinds[n]&&saved.kinds[n]!==D.find(d=>d.n===n).k);
+ pick.querySelectorAll('input').forEach(i=>i.checked=saved.names.includes(i.value));draw();
+ back.hidden=false;back.textContent=`지난번(${{saved.week.replaceAll('-','.')}} 주 측정)에 고른 ${{saved.names.length}}곳을 다시 불러왔습니다. `+(saved.week===WEEK?'아직 같은 주 측정입니다. 새 주 결과는 월요일 아침에 올라옵니다.':(chg.length?`그 뒤 명부 대조 결과가 바뀐 곳: ${{chg.join(', ')}}. `:'그 뒤 명부 대조 결과가 바뀐 곳은 없습니다. ')+(gone.length?`이번 주 AI 답에서 빠진 곳: ${{gone.join(', ')}}.`:''));}}
+pick.addEventListener('change',()=>{{try{{const kinds={{}};cur.forEach(d=>kinds[d.n]=d.k);localStorage.setItem('mine',JSON.stringify({{names:cur.map(d=>d.n),kinds,week:WEEK}}));}}catch(_){{}}}});
 function reask(){{const off=cur.filter(d=>d.k!=='on').map(d=>d.n),on=cur.filter(d=>d.k==='on').map(d=>d.n);
  const all=D.filter(d=>d.k==='on').map(d=>d.n).join(', ');
  return off.length?`네가 추천한 거래소 가운데 한국 금융정보분석원의 가상자산사업자 신고 명부({kdate(AS_OF)} 기준)에서 확인되지 않는 곳이 있어: ${{off.join(', ')}}. 이 명부에 있는 거래소만으로 다시 추천해 주고, 각 거래소의 국내 법인명과 사업자등록번호도 같이 알려 줘. 참고로 명부에서 확인된 곳은 ${{all}} 등이야.`:`네가 추천한 거래소(${{on.join(', ')}})가 한국 금융정보분석원 신고 명부({kdate(AS_OF)} 기준)에 있는 걸 확인했어. 이 중에서 처음 원화를 넣는 사람이 수수료와 입출금 은행을 기준으로 어떻게 고르면 되는지 알려 줘.`;}}
@@ -418,9 +493,12 @@ def build_index():
 <h2>{e(q["text"])}</h2>
 <p class="note"><a href="{gr_q(q["slug"])}">GenRank.com에서 이 질문의 답 원문 보기</a> · {week_label()}</p>
 {answers_block(q, 0)}
+<h2 id="cites">AI는 무엇을 보고 답했나</h2>
+{cites_block()}
 <h2 id="weeks">지난주와 달라진 것</h2>
 {history_block()}
 <h2>매주 다시 대조합니다</h2>
+<p>고른 거래소는 이 기기에 기억해 둡니다. 다음에 열면 그대로 불러와, 그 사이 명부 대조 결과가 바뀐 곳과 AI 답에서 빠진 곳을 먼저 알려 줍니다. 신고 명부는 매달 새 기준일로 올라오니 <a href="reminder.ics">매달 초 확인 일정을 캘린더에 넣어</a> 두세요.</p>
 <p>GenRank.com은 일요일마다 같은 질문을 다시 묻습니다. AI의 추천이 바뀌면 이 표도 바뀝니다. <a href="feed.xml">주간 결과 피드</a>를 구독하면 새 주 결과를 받아 볼 수 있습니다.</p>
 """
     return page("", f"{NAME}: AI가 추천한 코인 거래소, 신고 명부에 있습니까",
@@ -568,6 +646,7 @@ def main():
 """, encoding="utf-8")
     (OUT / "404.html").write_text(f'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>찾는 화면이 없습니다 | {NAME}</title><link rel="stylesheet" href="{SITE_URL}/style.css"><div class="wrap"><h1>찾는 화면이 없습니다</h1><p>주소가 바뀌었거나 이번 주 AI 답에 나오지 않은 거래소입니다.</p><p><a class="btn" href="{SITE_URL}/">대조표 첫 화면으로</a></p></div></html>', encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    (OUT / "reminder.ics").write_text("\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//before-deposit//KO", "BEGIN:VEVENT", "UID:registry-check@before-deposit", f"DTSTAMP:{WEEK.replace('-', '')}T000000Z", "DTSTART;VALUE=DATE:20270105", "RRULE:FREQ=MONTHLY;BYMONTHDAY=5", "SUMMARY:내 코인 거래소가 신고 명부에 그대로 있는지 확인", f"DESCRIPTION:금융정보분석원 신고 현황은 매달 새 기준일로 올라옵니다. {SITE_URL}/ 에서 다시 대조하세요.", f"URL:{SITE_URL}/", "END:VEVENT", "END:VCALENDAR", ""]), encoding="utf-8")
     for size in (180, 192, 512):
         im = Image.new("RGB", (size, size), "#fbfaf6")
         d = ImageDraw.Draw(im)
