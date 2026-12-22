@@ -152,16 +152,20 @@ header.top{display:flex;justify-content:space-between;align-items:baseline;gap:1
 table.hist td{font-variant-numeric:tabular-nums}
 .warn{border:1px solid var(--off);color:var(--off);padding:10px 12px;font-size:14px;margin:16px 0 0}
 .find{display:flex;gap:8px;margin:12px 0 4px}
-.find input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--ink);background:#fff;border-radius:0}
+.find input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:10px 12px;border:1px solid var(--ink);background:#fff;border-radius:0}
 #found .row,#slip .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
 #found .row small{display:block;color:var(--sub);font-size:13px}
 #found .row>div:last-child{white-space:nowrap}
 .empty{color:var(--sub);font-size:14px;padding:10px 0;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.btn,.pick label{min-height:44px;display:inline-flex;align-items:center}
+#reasktext{border-left:3px solid var(--ink);padding:8px 12px;background:var(--band);user-select:all}
+#bar{display:none}
 header.top a.home{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
 header.top span{font-size:13px;color:var(--sub);text-align:right}
 h1{font-size:30px;line-height:1.28;letter-spacing:-.02em;margin:34px 0 12px;font-weight:800}
 h2{font-size:20px;letter-spacing:-.01em;margin:44px 0 6px;font-weight:800}
-h3{font-size:16px;margin:0;font-weight:700}
+h3{font-size:16px;margin:28px 0 0;font-weight:700}
 p{margin:10px 0}
 .lead{font-size:17px;color:#2a2f34}
 .note{font-size:14px;color:var(--sub)}
@@ -199,7 +203,7 @@ table.reg th{width:132px;font-weight:400;color:var(--sub)}
 .todo li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--rule)}
 .todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink);flex:none}
 .todo label{flex:1}
-.btn{font:inherit;font-size:14px;background:var(--ink);color:var(--paper);border:0;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn{font:inherit;font-size:14px;background:var(--ink);color:var(--paper);border:0;padding:8px 14px;cursor:pointer;text-decoration:none}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .pick label{border:1px solid var(--ink);padding:7px 11px;font-size:15px;cursor:pointer;user-select:none}
@@ -215,7 +219,19 @@ table.reg th{width:132px;font-weight:400;color:var(--sub)}
 .src p{margin:6px 0}
 details{border-bottom:1px solid var(--rule);padding:10px 0}
 summary{cursor:pointer;font-size:14px;color:var(--sub)}
+@media (prefers-color-scheme:dark){
+ :root{--paper:#14171a;--ink:#f1eee4;--sub:#a3a9ae;--rule:#343a40;--off:#ff8a5c;--band:#1f2428}
+ .find input{background:#1f2428;color:var(--ink)}
+ li.review .tag,.k-review{color:#e0b84a}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (max-width:560px){
+ .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:120px}
+ .acts .btn{flex:1 1 100%;justify-content:center}
+ #bar:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);text-decoration:none;font-size:14px;font-weight:700;padding:14px 16px calc(14px + env(safe-area-inset-bottom));text-align:center;z-index:5}
+ ul.qs a{padding:16px 0}
+ .todo li{padding:16px 0}
+ .todo input{width:24px;height:24px}
  h1{font-size:25px;margin-top:26px}
  .ai{grid-template-columns:1fr}
  .count b{font-size:28px}
@@ -242,6 +258,11 @@ def page(path, title, desc, body, depth, og):
 <meta property="og:url" content="{e(url)}">
 <meta property="og:image" content="{SITE_URL}/og/{og}.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#14171a" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="{rel(depth)}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{rel(depth)}icon-180.png">
+<link rel="icon" type="image/png" href="{rel(depth)}icon-192.png">
 <link rel="alternate" type="application/atom+xml" title="{NAME} 주간 결과" href="{SITE_URL}/feed.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="{rel(depth)}style.css">
@@ -308,6 +329,11 @@ def finding_lines():
     for x in ENT:
         if x["st"]["kind"] == "on" and x["st"]["reg"]["service"] != x["name"] and "영문" not in x["st"]["basis"]:
             lines.append(f'<li>AI는 「{e(x["name"])}」{josa(x["name"], ("이라고", "라고"))} 부르지만 명부에는 「{e(x["st"]["reg"]["service"])}」({e(x["st"]["reg"]["corporation"])})로 올라 있습니다. 이름으로만 찾으면 명부에 없는 곳처럼 보입니다.</li>')
+    if len(HISTORY) >= 3:
+        always = [n for n, k in HISTORY[-1]["names"].items() if k == "off" and all(n in h["names"] for h in HISTORY)]
+        once = [n for n, k in HISTORY[-1]["names"].items() if k == "off" and not any(n in h["names"] for h in HISTORY[:-1])]
+        if always:
+            lines.append(f'<li>명부에 없는 곳 가운데 {len(always)}곳은 최근 {len(HISTORY)}주 동안 한 주도 빠지지 않고 AI 답에 나왔습니다: {e(", ".join(always))}. 한 번 스치는 이름이 아니라 AI가 꾸준히 대는 이름입니다.{" 이번 주에 처음 나온 곳은 " + e(", ".join(once)) + "입니다." if once else ""}</li>')
     top_off = OFF_ENT[0] if OFF_ENT else None
     if top_off:
         firsts = sum(1 for s in top_off["seen"] if s["rank"] == 1)
@@ -323,7 +349,13 @@ def picker():
 <p class="note">방금 AI에게 추천받은 거래소를 누르면 바로 아래에 대조 결과가 쌓입니다. 주소를 복사해 두면 같은 확인서가 다시 열립니다.</p>
 <div class="pick" id="pick">{labels}</div>
 <div id="slip" aria-live="polite"><p class="empty">아직 고른 곳이 없습니다. 위에서 추천받은 거래소를 누르세요.</p></div>
-<p><button class="btn line" id="copy" hidden>이 확인서 주소 복사</button></p>
+<div class="acts" id="acts" hidden>
+<button class="btn" id="reask">AI에게 되물을 문장 복사</button>
+<button class="btn line" id="card">확인서 그림 저장·공유</button>
+<button class="btn line" id="copy">이 확인서 주소 복사</button>
+</div>
+<p class="note" id="reasktext" hidden></p>
+<a id="bar" href="#mine" hidden></a>
 <h3>위 목록에 없는 이름이면 명부에서 바로 찾기</h3>
 <div class="find"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="거래소 이름, 법인명, 사업자등록번호" aria-label="신고 명부에서 찾기"></div>
 <div id="found" aria-live="polite"><p class="empty">이름을 두 글자 이상 넣으면 {kdate(AS_OF)} 기준 신고 명부 {len(REG)}개사와 미갱신 {len(LAPSED)}곳에서 찾습니다.</p></div>
@@ -335,12 +367,12 @@ const R={json.dumps([{"s": r["service"], "c": r["corporation"], "b": r["business
 const X={json.dumps([{"s": r["service"], "c": r["corporation"]} for r in registry["lapsed"]], ensure_ascii=False)};
 const EMPTY=document.getElementById('slip').innerHTML,HINT=document.getElementById('found').innerHTML;
 const esc=t=>t.replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
-const pick=document.getElementById('pick'),slip=document.getElementById('slip'),copy=document.getElementById('copy');
+const pick=document.getElementById('pick'),slip=document.getElementById('slip'),copy=document.getElementById('copy'),acts=document.getElementById('acts'),bar=document.getElementById('bar'),rt=document.getElementById('reasktext');let cur=[];
 function draw(){{const on=[...pick.querySelectorAll('input:checked')].map(i=>i.value);
  const rows=D.filter(d=>on.includes(d.n));
  slip.innerHTML=rows.map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{d.n}}</b></a><small>${{d.k==='off'?'신고 명부 28개사에 같은 이름 없음':d.r+' · 사업자등록번호 '+d.b}}</small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`).join('')
   +(rows.length?'':EMPTY)+(rows.length?`<div class="row"><div><b>${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 명부에 있습니다</b><small>이름을 누르면 입금 전 확인 항목으로 이어집니다</small></div></div>`:'');
- copy.hidden=!rows.length;history.replaceState(null,'',rows.length?'#mine='+encodeURIComponent(on.join(',')):location.pathname);}}
+ acts.hidden=!rows.length;cur=rows;bar.hidden=!rows.length;bar.textContent=rows.length?`고른 ${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 신고 명부에 있음 · 확인서 보기`:'';rt.hidden=true;history.replaceState(null,'',rows.length?'#mine='+encodeURIComponent(on.join(',')):location.pathname);}}
 pick.addEventListener('change',draw);
 const qi=document.getElementById('q'),found=document.getElementById('found');
 qi.addEventListener('input',()=>{{const q=qi.value.trim().toLowerCase();
@@ -352,6 +384,17 @@ qi.addEventListener('input',()=>{{const q=qi.value.trim().toLowerCase();
  const all=[...a,...b,...c];
  found.innerHTML=all.length?all.join(''):`<p class="empty">「${{esc(qi.value.trim())}}」은(는) 신고 명부 ${{R.length}}개사와 미갱신 ${{X.length}}곳, 이번 주 AI 답 어디에도 없는 이름입니다. 영문 이름이나 법인명으로 다시 찾아보고, 그래도 없으면 <a href="{FIU_URL}">금융정보분석원 명부 원문</a>에서 확인하세요.</p>`;}});
 const m=location.hash.match(/^#mine=(.+)$/);if(m){{const want=decodeURIComponent(m[1]).split(',');pick.querySelectorAll('input').forEach(i=>i.checked=want.includes(i.value));draw();}}
+function reask(){{const off=cur.filter(d=>d.k!=='on').map(d=>d.n),on=cur.filter(d=>d.k==='on').map(d=>d.n);
+ const all=D.filter(d=>d.k==='on').map(d=>d.n).join(', ');
+ return off.length?`네가 추천한 거래소 가운데 한국 금융정보분석원의 가상자산사업자 신고 명부({kdate(AS_OF)} 기준)에서 확인되지 않는 곳이 있어: ${{off.join(', ')}}. 이 명부에 있는 거래소만으로 다시 추천해 주고, 각 거래소의 국내 법인명과 사업자등록번호도 같이 알려 줘. 참고로 명부에서 확인된 곳은 ${{all}} 등이야.`:`네가 추천한 거래소(${{on.join(', ')}})가 한국 금융정보분석원 신고 명부({kdate(AS_OF)} 기준)에 있는 걸 확인했어. 이 중에서 처음 원화를 넣는 사람이 수수료와 입출금 은행을 기준으로 어떻게 고르면 되는지 알려 줘.`;}}
+document.getElementById('reask').addEventListener('click',async e=>{{const t=reask();rt.textContent=t;rt.hidden=false;try{{await navigator.clipboard.writeText(t);e.target.textContent='복사했습니다. AI 대화창에 붙여 넣으세요';}}catch(_){{e.target.textContent='아래 문장을 길게 눌러 복사하세요';}}}});
+document.getElementById('card').addEventListener('click',async e=>{{const c=document.createElement('canvas');c.width=1080;c.height=420+cur.length*150;const g=c.getContext('2d');
+ g.fillStyle='#fbfaf6';g.fillRect(0,0,c.width,c.height);g.fillStyle='#14171a';g.font='800 44px Pretendard,sans-serif';g.fillText('입금 전 대조표',70,100);g.fillRect(70,130,940,4);
+ g.font='600 34px Pretendard,sans-serif';g.fillStyle='#5d646b';g.fillText('AI가 나에게 권한 거래소 '+cur.length+'곳',70,200);let y=290;
+ cur.forEach(d=>{{g.fillStyle=d.k==='on'?'#14171a':'#b23a14';g.font='800 52px Pretendard,sans-serif';g.fillText(d.n,70,y);g.font='600 34px Pretendard,sans-serif';const t=M[d.k]+' '+L[d.k];g.fillText(t,1010-g.measureText(t).width,y);g.fillStyle='#5d646b';g.font='400 28px Pretendard,sans-serif';g.fillText(d.k==='off'?'신고 명부에 같은 이름 없음':d.r+' · '+d.b,70,y+48);y+=150;}});
+ g.fillStyle='#5d646b';g.font='400 26px Pretendard,sans-serif';g.fillText('출처: GenRank.com {week_label()} · 금융정보분석원 {kdate(AS_OF)} 기준',70,c.height-90);g.fillText('명부에 없다는 것이 위법이라는 판단은 아닙니다 · jland-93.github.io/before-deposit',70,c.height-50);
+ c.toBlob(async b=>{{const f=new File([b],'before-deposit.png',{{type:'image/png'}});try{{if(navigator.canShare&&navigator.canShare({{files:[f]}})){{await navigator.share({{files:[f],title:'입금 전 대조표',url:location.href}});return;}}}}catch(_){{return;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='before-deposit.png';a.click();e.target.textContent='그림을 저장했습니다';}});}});
 copy.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(location.href);copy.textContent='복사했습니다';}}catch(_){{copy.textContent='주소창의 주소를 복사해 주세요';}}}});
 </script>"""
 
@@ -525,6 +568,14 @@ def main():
 """, encoding="utf-8")
     (OUT / "404.html").write_text(f'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>찾는 화면이 없습니다 | {NAME}</title><link rel="stylesheet" href="{SITE_URL}/style.css"><div class="wrap"><h1>찾는 화면이 없습니다</h1><p>주소가 바뀌었거나 이번 주 AI 답에 나오지 않은 거래소입니다.</p><p><a class="btn" href="{SITE_URL}/">대조표 첫 화면으로</a></p></div></html>', encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    for size in (180, 192, 512):
+        im = Image.new("RGB", (size, size), "#fbfaf6")
+        d = ImageDraw.Draw(im)
+        m = size // 5
+        d.ellipse((m, m, size - m, size - m), outline="#14171a", width=max(4, size // 22))
+        d.pieslice((m, m, size - m, size - m), 90, 270, fill="#14171a")
+        im.save(OUT / f"icon-{size}.png")
+    (OUT / "manifest.webmanifest").write_text(json.dumps({"name": NAME, "short_name": "대조표", "description": TAGLINE, "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#fbfaf6", "theme_color": "#fbfaf6", "lang": "ko", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
     print(len(urls), "pages", TOTAL, OFF, len(ENT), len(ON_NAMES))
 
 
