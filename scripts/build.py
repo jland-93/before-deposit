@@ -156,6 +156,7 @@ table.reg th{width:132px;font-weight:400;color:var(--sub)}
 #slip{border-top:2px solid var(--ink);margin-top:8px}
 #slip .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
 #slip .row small{display:block;color:var(--sub);font-size:13px}
+#slip .row>div:last-child{white-space:nowrap}
 .src{border-top:1px solid var(--rule);margin-top:56px;padding-top:16px;font-size:13px;color:var(--sub)}
 .src p{margin:6px 0}
 details{border-bottom:1px solid var(--rule);padding:10px 0}
