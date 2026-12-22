@@ -30,7 +30,7 @@ def status(name):
         return {"kind": "review" if a.get("needs_review") else "on", "reg": REG[a["business_no"]], "basis": a["basis"]}
     if name in LAPSED:
         return {"kind": "lapsed", "reg": None, "basis": "명부 아래 미갱신 사업자 목록에 같은 이름이 있음"}
-    return {"kind": "off", "reg": None, "basis": "명부 28개사의 서비스명과 법인명에 같은 이름이 없음"}
+    return {"kind": "off", "reg": None, "basis": f"명부 {len(REG)}개사의 서비스명과 법인명에 같은 이름이 없음"}
 
 
 def josa(word, pair):
@@ -525,7 +525,7 @@ const W={json.dumps(words, ensure_ascii=False)},SAMPLE={json.dumps(sample['text'
 const pick=document.getElementById('pick'),slip=document.getElementById('slip'),copy=document.getElementById('copy'),acts=document.getElementById('acts'),bar=document.getElementById('bar'),rt=document.getElementById('reasktext');let cur=[];
 function draw(){{const on=[...pick.querySelectorAll('input:checked')].map(i=>i.value);
  const rows=D.filter(d=>on.includes(d.n));
- slip.innerHTML=rows.map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{d.n}}</b></a><small>${{d.k==='off'?'신고 명부 28개사에 같은 이름 없음':d.r+' · 사업자등록번호 '+d.b}} · <a href="${{d.g}}">GenRank.com 원문</a></small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`).join('')
+ slip.innerHTML=rows.map(d=>`<div class="row"><div><a href="${{d.u}}"><b>${{d.n}}</b></a><small>${{d.k==='off'?'신고 명부 {len(REG)}개사에 같은 이름 없음':d.r+' · 사업자등록번호 '+d.b}} · <a href="${{d.g}}">GenRank.com 원문</a></small></div><div class="k-${{d.k}}">${{M[d.k]}} ${{L[d.k]}}</div></div>`).join('')
   +(rows.length?'':EMPTY)+(rows.length?`<div class="row"><div><b>${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 명부에 있습니다</b><small>이름을 누르면 입금 전 확인 항목으로 이어집니다</small></div></div>`:'');
  acts.hidden=!rows.length;cur=rows;bar.hidden=!rows.length;bar.textContent=rows.length?`고른 ${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 신고 명부에 있음 · 확인서 보기`:'';rt.hidden=true;history.replaceState(null,'',rows.length?'#mine='+encodeURIComponent(on.join(',')):location.pathname);}}
 pick.addEventListener('change',draw);
