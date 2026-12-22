@@ -499,6 +499,7 @@ def picker():
 <div class="paste"><textarea id="ans" rows="4" placeholder="예: 초보자에게는 업비트와 빗썸이 무난하고, 수수료를 아끼려면 바이낸스나 OKX도..." aria-label="AI에게 받은 답 붙여 넣기"></textarea>
 <div class="acts"><button class="btn" id="clip">복사해 둔 AI 답 붙여 넣기</button><button class="btn line" id="demo">이번 주 실제 AI 답으로 해 보기</button></div></div>
 <div id="marked" aria-live="polite" hidden></div>
+<p class="note">휴대폰 홈 화면에 이 화면을 추가해 두면, AI 앱에서 답을 길게 눌러 「공유」로 보낼 때 대조표가 목록에 나옵니다(안드로이드 크롬).</p>
 <p class="note">이름을 직접 눌러도 됩니다. 대조 결과가 바로 아래에 쌓이고, 주소를 복사해 두면 같은 확인서가 다시 열립니다.</p>
 <div class="pick" id="pick">{labels}</div>
 <div id="slip" aria-live="polite"><p class="empty">아직 고른 곳이 없습니다. 위에서 추천받은 거래소를 누르세요.</p></div>
@@ -551,6 +552,8 @@ qi.addEventListener('input',()=>{{const q=qi.value.trim().toLowerCase();
  found.innerHTML=all.length?all.join(''):`<p class="empty">「${{esc(qi.value.trim())}}」은(는) 신고 명부 ${{R.length}}개사와 미갱신 ${{X.length}}곳, 이번 주 AI 답 어디에도 없는 이름입니다. 영문 이름이나 법인명으로 다시 찾아보고, 그래도 없으면 <a href="{FIU_URL}">금융정보분석원 명부 원문</a>에서 확인하세요.</p>`;}});
 const WEEK='{WEEK}',back=document.getElementById('back');
 let saved=null;try{{saved=JSON.parse(localStorage.getItem('mine')||'null');}}catch(_){{}}
+const sp=new URLSearchParams(location.search),shared=[sp.get('title'),sp.get('text'),sp.get('url')].filter(Boolean).join(' ');
+if(shared){{ans.value=shared.slice(0,8000);scan();history.replaceState(null,'',location.pathname+location.hash);}}
 const m=location.hash.match(/^#mine=(.+)$/);
 if(m){{const want=decodeURIComponent(m[1]).split(',');pick.querySelectorAll('input').forEach(i=>i.checked=want.includes(i.value));draw();}}
 else if(saved&&saved.names&&saved.names.length){{const have=D.map(d=>d.n),gone=saved.names.filter(n=>!have.includes(n)),chg=saved.names.filter(n=>have.includes(n)&&saved.kinds&&saved.kinds[n]&&saved.kinds[n]!==D.find(d=>d.n===n).k);
@@ -766,7 +769,7 @@ def main():
         d.ellipse((m, m, size - m, size - m), outline="#14171a", width=max(4, size // 22))
         d.pieslice((m, m, size - m, size - m), 90, 270, fill="#14171a")
         im.save(OUT / f"icon-{size}.png")
-    (OUT / "manifest.webmanifest").write_text(json.dumps({"name": NAME, "short_name": "대조표", "description": TAGLINE, "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#fbfaf6", "theme_color": "#fbfaf6", "lang": "ko", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
+    (OUT / "manifest.webmanifest").write_text(json.dumps({"name": NAME, "short_name": "대조표", "description": TAGLINE, "start_url": "./", "scope": "./", "display": "standalone", "share_target": {"action": "./", "method": "GET", "params": {"title": "title", "text": "text", "url": "url"}}, "background_color": "#fbfaf6", "theme_color": "#fbfaf6", "lang": "ko", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
     print(len(urls), "pages", TOTAL, OFF, len(ENT), len(ON_NAMES))
 
 
