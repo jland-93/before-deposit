@@ -219,6 +219,13 @@ table.hist td{font-variant-numeric:tabular-nums}
 #found .row small{display:block;color:var(--sub);font-size:13px}
 #found .row>div:last-child{white-space:nowrap}
 .empty{color:var(--sub);font-size:14px;padding:10px 0;margin:0}
+.paste textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--ink);background:#fff;color:#14171a;border-radius:0;resize:vertical;display:block}
+.quoted{border-left:3px solid var(--ink);padding:10px 12px;background:var(--band);white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:15px}
+mark{background:none;color:inherit;font-weight:800;border-bottom:2px solid var(--ink)}
+mark.m-off,mark.m-lapsed{color:var(--off);border-color:var(--off)}
+mark.m-review{color:#7a5a00;border-color:#7a5a00}
+mark sup{font-size:10px;margin-left:2px}
+.verdictline{margin:14px 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .btn,.pick label{min-height:44px;display:inline-flex;align-items:center}
 #reasktext{border-left:3px solid var(--ink);padding:8px 12px;background:var(--band);user-select:all}
@@ -285,7 +292,7 @@ ul.cites li{break-inside:avoid;overflow-wrap:anywhere}
 summary{cursor:pointer;font-size:14px;color:var(--sub)}
 @media (prefers-color-scheme:dark){
  :root{--paper:#14171a;--ink:#f1eee4;--sub:#a3a9ae;--rule:#343a40;--off:#ff8a5c;--band:#1f2428}
- .find input{background:#1f2428;color:var(--ink)}
+ .find input,.paste textarea{background:#1f2428;color:var(--ink)}
  li.review .tag,.k-review{color:#e0b84a}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -412,8 +419,28 @@ def picker():
     labels = "".join(f'<label><input type="checkbox" value="{e(x["name"])}"><span>{e(x["name"])}</span></label>' for x in ENT)
     data = [{"n": x["name"], "k": x["st"]["kind"], "u": "e/" + urllib.parse.quote(x["slug"]) + "/",
              "r": (x["st"]["reg"] or {}).get("corporation", ""), "b": (x["st"]["reg"] or {}).get("business_no", ""), "c": len(x["seen"])} for x in ENT]
+    ko = {k: v for k, v in json.loads((ROOT / "data/names-ko.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+    known = {}
+    for h in HISTORY:
+        for n, k in h["names"].items():
+            known[n] = {"n": n, "k": k}
+    for r in registry["registered"]:
+        known.setdefault(r["service"], {"n": r["service"], "k": "on", "r": r["corporation"], "b": r["business_no"]})
+    for r in registry["lapsed"]:
+        known.setdefault(r["service"], {"n": r["service"], "k": "lapsed", "r": r["corporation"]})
+    table = {t: v for t, v in known.items()}
+    for r in registry["registered"] + registry["lapsed"]:
+        if "(" in r["service"]:
+            for part in r["service"].replace(")", "").split("("):
+                table.setdefault(part.strip(), known[r["service"]])
+    table.update({t: known[n] for t, n in ko.items() if n in known})
+    words = sorted(({"t": t, **v} for t, v in table.items()), key=lambda w: -len(w["t"]))
     return f"""<h2 id="mine">AI가 나에게 권한 곳 대조하기</h2>
-<p class="note">방금 AI에게 추천받은 거래소를 누르면 바로 아래에 대조 결과가 쌓입니다. 주소를 복사해 두면 같은 확인서가 다시 열립니다.</p>
+<p class="note">AI에게 받은 답을 통째로 붙여 넣으면, 그 글 안의 거래소 이름을 찾아 명부에 있는 곳과 없는 곳을 표시합니다. 붙여 넣은 글은 이 기기 밖으로 나가지 않습니다.</p>
+<div class="paste"><textarea id="ans" rows="4" placeholder="예: 초보자에게는 업비트와 빗썸이 무난하고, 수수료를 아끼려면 바이낸스나 OKX도..." aria-label="AI에게 받은 답 붙여 넣기"></textarea>
+<div class="acts"><button class="btn" id="clip">복사해 둔 AI 답 붙여 넣기</button><button class="btn line" id="demo">예시 답으로 해 보기</button></div></div>
+<div id="marked" aria-live="polite" hidden></div>
+<p class="note">이름을 직접 눌러도 됩니다. 대조 결과가 바로 아래에 쌓이고, 주소를 복사해 두면 같은 확인서가 다시 열립니다.</p>
 <div class="pick" id="pick">{labels}</div>
 <div id="slip" aria-live="polite"><p class="empty">아직 고른 곳이 없습니다. 위에서 추천받은 거래소를 누르세요.</p></div>
 <div class="acts" id="acts" hidden>
@@ -435,6 +462,7 @@ const R={json.dumps([{"s": r["service"], "c": r["corporation"], "b": r["business
 const X={json.dumps([{"s": r["service"], "c": r["corporation"]} for r in registry["lapsed"]], ensure_ascii=False)};
 const EMPTY=document.getElementById('slip').innerHTML,HINT=document.getElementById('found').innerHTML;
 const esc=t=>t.replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+const W={json.dumps(words, ensure_ascii=False)};
 const pick=document.getElementById('pick'),slip=document.getElementById('slip'),copy=document.getElementById('copy'),acts=document.getElementById('acts'),bar=document.getElementById('bar'),rt=document.getElementById('reasktext');let cur=[];
 function draw(){{const on=[...pick.querySelectorAll('input:checked')].map(i=>i.value);
  const rows=D.filter(d=>on.includes(d.n));
@@ -442,6 +470,17 @@ function draw(){{const on=[...pick.querySelectorAll('input:checked')].map(i=>i.v
   +(rows.length?'':EMPTY)+(rows.length?`<div class="row"><div><b>${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 명부에 있습니다</b><small>이름을 누르면 입금 전 확인 항목으로 이어집니다</small></div></div>`:'');
  acts.hidden=!rows.length;cur=rows;bar.hidden=!rows.length;bar.textContent=rows.length?`고른 ${{rows.length}}곳 중 ${{rows.filter(d=>d.k==='on').length}}곳이 신고 명부에 있음 · 확인서 보기`:'';rt.hidden=true;history.replaceState(null,'',rows.length?'#mine='+encodeURIComponent(on.join(',')):location.pathname);}}
 pick.addEventListener('change',draw);
+const ans=document.getElementById('ans'),marked=document.getElementById('marked');
+function scan(){{const text=ans.value;if(text.trim().length<2){{marked.hidden=true;return;}}
+ const low=text.toLowerCase(),hits=[];
+ W.forEach(w=>{{const t=w.t.toLowerCase();let i=0;while((i=low.indexOf(t,i))>=0){{if(!hits.some(h=>i<h.e&&i+t.length>h.s))hits.push({{s:i,e:i+t.length,w}});i+=t.length;}}}});
+ hits.sort((a,b)=>a.s-b.s);let out='',p=0;hits.forEach(h=>{{out+=esc(text.slice(p,h.s))+`<mark class="m-${{h.w.k}}" title="${{L[h.w.k]}}">${{esc(text.slice(h.s,h.e))}}<sup>${{M[h.w.k]}}</sup></mark>`;p=h.e;}});out+=esc(text.slice(p));
+ const names=[...new Map(hits.map(h=>[h.w.n,h.w])).values()],off=names.filter(w=>w.k!=='on');
+ marked.hidden=false;marked.innerHTML=names.length?`<p class="verdictline"><b>이 답에 나온 거래소 ${{names.length}}곳 중 ${{names.length-off.length}}곳이 신고 명부에 있습니다.</b>${{off.length?' 명부에서 확인되지 않은 곳: '+off.map(w=>esc(w.n)).join(', ')+'.':''}}</p><div class="quoted">${{out}}</div>`:`<p class="empty">이 글에서 아는 거래소 이름을 찾지 못했습니다. 최근 ${{{len(HISTORY)}}}주 동안 AI 답에 나온 이름과 신고 명부 {len(REG)}개사, 미갱신 {len(LAPSED)}곳의 이름으로 찾습니다. 아래 검색 칸에 이름을 직접 넣어 보세요.</p>`;
+ const have=names.map(w=>w.n);pick.querySelectorAll('input').forEach(i=>i.checked=have.includes(i.value));draw();pick.dispatchEvent(new Event('change'));}}
+let st;ans.addEventListener('input',()=>{{clearTimeout(st);st=setTimeout(scan,250);}});
+document.getElementById('clip').addEventListener('click',async e=>{{try{{const t=await navigator.clipboard.readText();if(!t.trim()){{e.target.textContent='복사해 둔 글이 없습니다';return;}}ans.value=t;scan();}}catch(_){{e.target.textContent='위 칸을 길게 눌러 붙여 넣으세요';ans.focus();}}}});
+document.getElementById('demo').addEventListener('click',()=>{{ans.value='처음이라면 업비트나 빗썸처럼 원화 입금이 되는 곳이 편합니다. 수수료를 아끼려면 바이낸스, OKX, 바이비트를 많이 쓰고, 미국 거래소로는 코인베이스와 크라켄이 있습니다. 코빗과 코인원도 살펴보세요.';scan();}});
 const qi=document.getElementById('q'),found=document.getElementById('found');
 qi.addEventListener('input',()=>{{const q=qi.value.trim().toLowerCase();
  if(q.length<2){{found.innerHTML=HINT;return;}}
