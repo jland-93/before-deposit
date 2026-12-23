@@ -47,6 +47,12 @@ class SiteTest(unittest.TestCase):
         for p in (SITE / "e").rglob("index.html"):
             self.assertIn("https://www.genrank.com/ko-kr/e/", p.read_text(encoding="utf-8"), p)
 
+    def test_home_shows_weekly_change_before_picking(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertLess(html.index('class="since"'), html.index('id="mine"'))
+        self.assertIn('href="week/#weeks"', html)
+        self.assertEqual(len(re.findall(r"<label><input", html.split('<details class="more">')[0])), 8)
+
     def test_sitemap_lists_every_page(self):
         self.assertEqual((SITE / "sitemap.xml").read_text(encoding="utf-8").count("<loc>"), len(PAGES))
         self.assertNotIn("Disallow", (SITE / "robots.txt").read_text(encoding="utf-8"))
