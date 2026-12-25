@@ -137,7 +137,8 @@ AGE = (datetime.date.today() - datetime.date.fromisoformat(WEEK)).days
 
 def notice():
     if not FETCH.get("ok", True):
-        return f'<p class="warn" role="status">이번 갱신 때 GenRank.com에서 새 결과를 받지 못했습니다. 마지막으로 받은 {week_label()} 결과를 보여 줍니다. 다음 월요일 아침에 다시 받습니다.</p>'
+        why = "GenRank.com의 응답이 30초 넘게 늦어 새 결과를 받지 못했습니다" if FETCH.get("slow") else "GenRank.com에서 새 결과를 받지 못했습니다"
+        return f'<p class="warn" role="status">이번 갱신 때 {why}. 마지막으로 받은 {week_label()} 결과를 보여 줍니다. 다음 월요일 아침에 다시 받습니다.</p>'
     if AGE > 10:
         return f'<p class="warn" role="status">GenRank.com의 새 주 측정이 아직 올라오지 않았습니다. {AGE}일 전 측정인 {week_label()} 결과를 보여 줍니다.</p>'
     return ""

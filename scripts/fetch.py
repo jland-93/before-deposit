@@ -63,7 +63,8 @@ def main():
         week, n = collect()
         print(week, n, "questions")
     except (FetchError, urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
-        status.update(ok=False, error=str(e)[:200])
+        slow = isinstance(e, TimeoutError) or "timed out" in str(e)
+        status.update(ok=False, slow=slow, error=str(e)[:200])
         print("받지 못했습니다:", status["error"])
         if not (ROOT / "data" / "genrank" / "latest.json").exists():
             sys.exit(1)

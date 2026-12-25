@@ -71,7 +71,8 @@ python -m http.server 8000 --directory site
 
 | 상황 | 화면에서 보이는 것 | 코드 |
 |---|---|---|
-| GenRank.com API 가 오류를 내거나 응답이 늦어 새 주를 받지 못함 | 모든 화면 위에 "새 결과를 받지 못했습니다. 마지막으로 받은 주의 결과를 보여 줍니다" 안내가 뜨고, 저장해 둔 마지막 주로 빌드합니다 | `scripts/fetch.py` 의 `main()` 이 `data/genrank/status.json` 에 실패를 적고, `scripts/build.py` 의 `notice()` 가 읽습니다 |
+| GenRank.com API 가 오류를 내 새 주를 받지 못함 | 모든 화면 위에 "새 결과를 받지 못했습니다. 마지막으로 받은 주의 결과를 보여 줍니다" 안내가 뜨고, 저장해 둔 마지막 주로 빌드합니다 | `scripts/fetch.py` 의 `main()` 이 `data/genrank/status.json` 에 실패를 적고, `scripts/build.py` 의 `notice()` 가 읽습니다 |
+| GenRank.com API 응답이 30초 넘게 늦음 | 기다리기를 멈추고, 모든 화면 위에 "응답이 30초 넘게 늦어 새 결과를 받지 못했습니다" 안내를 띄운 채 저장해 둔 마지막 주로 빌드합니다 | `scripts/fetch.py` 의 `get()` 이 `timeout=30` 으로 끊고 `main()` 이 `status.json` 에 `slow` 를 적으면, `scripts/build.py` 의 `notice()` 가 읽습니다 |
 | 한도(429)에 걸림 | `Retry-After` 만큼 기다려 세 번까지 다시 부릅니다. 그래도 안 되면 위와 같이 처리합니다 | `scripts/fetch.py` 의 `get()` |
 | 새 주 측정이 10일 넘게 올라오지 않음 | "며칠 전 측정인 결과를 보여 줍니다" 안내 | `notice()` |
 | 어떤 AI 의 답에 거래소가 없음 | 그 AI 칸에 "이번 주에는 이 AI의 답에서 거래소 이름을 찾지 못했습니다" | `answers_block()` |
