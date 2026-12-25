@@ -284,8 +284,6 @@ table.reg th{width:132px;font-weight:400;color:var(--sub)}
 .pick .more summary{min-height:44px;display:inline-flex;align-items:center;font-size:14px;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pick .more>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .nb{white-space:nowrap}
-.since{font-size:14px;color:var(--sub);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:18px 0 0}
-.since b{color:var(--ink);margin-right:6px}
 .pick input:checked+span{font-weight:800}
 .pick label:has(input:checked){background:var(--ink);color:var(--paper)}
 .pick label:has(input:focus-visible){outline:2px solid var(--off);outline-offset:2px}
@@ -303,6 +301,8 @@ summary{cursor:pointer;font-size:14px;color:var(--sub)}
  :root{--paper:#14171a;--ink:#f1eee4;--sub:#a3a9ae;--rule:#343a40;--off:#ff8a5c;--band:#1f2428}
  .find input,.paste textarea{background:#1f2428;color:var(--ink)}
  li.review .tag,.k-review{color:#e0b84a}
+ .lead{color:#d9d5c9}
+ mark.m-review{color:#e0b84a;border-color:#e0b84a}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (max-width:560px){
@@ -494,18 +494,6 @@ def sample_block():
 """
 
 
-def since_line():
-    if len(HISTORY) < 2:
-        return f'<p class="since">GenRank.com은 일요일마다 같은 질문을 다시 묻고, 이 표는 월요일 아침에 바뀝니다. <a href="week/#weeks">주별 결과 보기</a></p>'
-    cur, prev = HISTORY[-1], HISTORY[-2]
-    new = [n for n in cur["names"] if n not in prev["names"]]
-    gone = [n for n in prev["names"] if n not in cur["names"]]
-    nxt = datetime.date.fromisoformat(WEEK) + datetime.timedelta(days=7)
-    return (f'<p class="since"><b>지난주와 달라진 것</b> AI 답에 새로 나온 이름 {len(new)}개, 빠진 이름 {len(gone)}개. '
-            f'명부에서 확인되지 않은 횟수는 {prev["off"]}번에서 {cur["off"]}번이 됐습니다. '
-            f'다음 측정은 {nxt.month}월 {nxt.day}일(일)이고 이 표는 그다음 날 아침에 바뀝니다. <a href="week/#weeks">달라진 이름 보기</a></p>')
-
-
 def picker():
     lab = [f'<label><input type="checkbox" value="{e(x["name"])}"><span>{e(x["name"])}</span></label>' for x in ENT]
     labels = "".join(lab[:8]) + (f'<details class="more"><summary>AI 답에 나온 나머지 {len(lab) - 8}곳 펼치기</summary><div>{"".join(lab[8:])}</div></details>' if len(lab) > 8 else "")
@@ -598,7 +586,6 @@ def build_index():
     q = questions[0]
     body = f"""<h1>AI가 추천한 코인 거래소, 신고 명부에 있습니까</h1>
 <p class="lead">AI에게 받은 답을 붙여 넣으면, 그 안의 거래소가 금융정보분석원 신고 명부에 있는지 바로 표시합니다. 가입하고 돈을 넣기 전에 여는 대조표입니다.</p>
-{since_line()}
 {picker()}
 {sample_block()}
 <h2>이번 주 AI 여섯 곳은</h2>
