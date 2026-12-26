@@ -52,6 +52,14 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn('class="since"', html)
         self.assertEqual(len(re.findall(r"<label><input", html.split('<details class="more">')[0])), 8)
 
+    def test_missing_line_and_said_count(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<p class="gap"><b>이 답에 빠진 한 줄</b>', html)
+        self.assertIn("const SAID=new RegExp(", html)
+        week = (SITE / "week" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="said"', week)
+        self.assertRegex(week, r"신고 여부를 스스로 말한 답은 \d+개였습니다")
+
     def test_sitemap_lists_every_page(self):
         self.assertEqual((SITE / "sitemap.xml").read_text(encoding="utf-8").count("<loc>"), len(PAGES))
         self.assertNotIn("Disallow", (SITE / "robots.txt").read_text(encoding="utf-8"))

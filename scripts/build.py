@@ -113,19 +113,25 @@ def cite_summary(week):
     return {"week": week, "total": total, "gov": gov, "reg": reg, "blog": blog, "doms": doms, "per": per}
 
 
+SAID = r"미신고|신고(를|가|한|된|하지| 수리| 여부| 명부|필)|금융정보분석원|FIU|특금법|특정금융|가상자산사업자|VASP"
+
+
 def week_summary(week):
-    total, off, names = 0, 0, {}
+    total, off, names, answers, said = 0, 0, {}, 0, 0
     for slug in latest["slugs"]:
         f = ROOT / f"data/genrank/{week}/{slug}.json"
         if not f.exists():
             return None
         for r in json.loads(f.read_text(encoding="utf-8"))["responses"]:
+            if r.get("status") == "ok" and r.get("entities"):
+                answers += 1
+                said += bool(re.search(SAID, r.get("response_text") or ""))
             for x in r.get("entities") or []:
                 k = status(x["name"])["kind"]
                 total += 1
                 off += k != "on"
                 names[x["name"]] = k
-    return {"week": week, "total": total, "off": off, "names": names}
+    return {"week": week, "total": total, "off": off, "names": names, "answers": answers, "said": said}
 
 
 HISTORY = [h for h in (week_summary(w) for w in sorted(latest.get("weeks", [WEEK]))) if h]
@@ -142,6 +148,22 @@ def notice():
     if AGE > 10:
         return f'<p class="warn" role="status">GenRank.com의 새 주 측정이 아직 올라오지 않았습니다. {AGE}일 전 측정인 {week_label()} 결과를 보여 줍니다.</p>'
     return ""
+
+
+def missing_line(off_names):
+    return (f'{", ".join(off_names)}{josa(off_names[-1], ("은", "는"))} {kdate(AS_OF)} 기준 금융정보분석원 신고 명부에서 확인되지 않습니다. '
+            '원화를 넣기 전에 신고 여부부터 확인하세요.')
+
+
+def said_note():
+    h = HISTORY[-1]
+    return f'이번 주 AI 답 {h["answers"]}개 중 신고 여부를 스스로 말한 답은 {h["said"]}개였습니다.'
+
+
+def said_block():
+    rows = "".join(f'<tr><th>{kdate(h["week"])} 주</th><td>답 {h["answers"]}개</td><td class="k-off">{h["answers"] - h["said"]}개는 신고 여부를 말하지 않음</td><td>{h["said"]}개만 말함</td></tr>' for h in reversed(HISTORY))
+    return (f'<p class="note">거래소를 추천한 답 가운데 신고, 금융정보분석원, 특금법, 가상자산사업자 같은 말을 한 번이라도 한 답을 셌습니다. '
+            f'어느 거래소가 명부에 없는지 짚었는지는 따지지 않고, 말을 꺼냈는지만 봅니다.</p><table class="reg hist">{rows}</table>')
 
 
 def history_block():
@@ -228,6 +250,9 @@ mark.m-off,mark.m-lapsed{color:var(--off);border-color:var(--off)}
 mark.m-review{color:#7a5a00;border-color:#7a5a00}
 mark sup{font-size:10px;margin-left:2px}
 .verdictline{margin:14px 0 8px}
+.gap{border:1px dashed var(--off);padding:10px 12px;margin:10px 0;font-size:15px}
+.gap b{display:block;color:var(--off);font-size:13px;margin-bottom:2px}
+.gap small{display:block;color:var(--sub);margin-top:6px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .btn,.pick label{min-height:44px;display:inline-flex;align-items:center}
 #reasktext{border-left:3px solid var(--ink);padding:8px 12px;background:var(--band);user-select:all}
@@ -418,6 +443,7 @@ def finding_lines():
     c = CITES[-1]
     if c["total"]:
         lines.insert(0, f'<li>AI가 이번 주 답에 붙인 출처 {c["total"]}개 중 신고 명부가 올라오는 금융정보분석원을 가리킨 것은 {c["reg"]}개입니다. 블로그는 {c["blog"]}개였습니다. <a href="#cites">출처 집계 보기</a></li>')
+    lines.insert(0, f'<li>{said_note()} <a href="#said">주별로 보기</a></li>')
     top_off = OFF_ENT[0] if OFF_ENT else None
     if top_off:
         firsts = sum(1 for s in top_off["seen"] if s["rank"] == 1)
@@ -487,10 +513,13 @@ def sample_block():
         + (f'{e(w.get("r", ""))} · ' if w.get("r") else "")
         + (f'<a href="{gr_e(ents[w["n"]]["slug"])}">GenRank.com에서 이 거래소 보기</a> · <a href="e/{urllib.parse.quote(ents[w["n"]]["slug"])}/">입금 전 확인 항목</a>' if w["n"] in ents else "신고 명부에서 찾은 이름")
         + f'</small></div><div class="k-{w["k"]}">{MARK[w["k"]]} {LABEL[w["k"]]}</div></div>' for w in names)
+    off = [w["n"] for w in names if w["k"] != "on"]
+    gap = "" if not off or re.search(SAID, sm["text"]) else f'<p class="gap"><b>이 답에 빠진 한 줄</b>{e(missing_line(off))}<small>{said_note()} <a href="week/#said">주별로 보기</a></small></p>'
     return f"""<h2 id="sample">이번 주 실제 AI 답 하나를 대조하면</h2>
 <p class="note">{e(sm["model"])}이 「<a href="{gr_q(sm["q"]["slug"])}">{e(sm["q"]["text"])}</a>」에 한 답의 앞부분입니다. <a href="{gr_q(sm["q"]["slug"])}">GenRank.com에서 답 원문 보기</a> · {week_label()}</p>
 <p class="verdictline"><b>이 답에 나온 거래소 {len(names)}곳 중 {len(on)}곳이 신고 명부에 있습니다.</b></p>
 <div class="quoted">{out}</div>
+{gap}
 {rows}
 """
 
@@ -530,6 +559,8 @@ const R={json.dumps([{"s": r["service"], "c": r["corporation"], "b": r["business
 const X={json.dumps([{"s": r["service"], "c": r["corporation"]} for r in registry["lapsed"]], ensure_ascii=False)};
 const EMPTY=document.getElementById('slip').innerHTML,HINT=document.getElementById('found').innerHTML;
 const esc=t=>t.replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+const SAID=new RegExp({json.dumps(SAID, ensure_ascii=False)}),ASOF='{kdate(AS_OF)}',SAIDNOTE={json.dumps(said_note(), ensure_ascii=False)};
+const jong=t=>{{const c=t.charCodeAt(t.length-1);return c>=0xac00&&c<=0xd7a3?(c-0xac00)%28>0:/[lmnrLMNR136780]$/.test(t);}};
 const W={json.dumps(words, ensure_ascii=False)},SAMPLE={json.dumps(sample['text'], ensure_ascii=False)};
 const pick=document.getElementById('pick'),slip=document.getElementById('slip'),copy=document.getElementById('copy'),acts=document.getElementById('acts'),bar=document.getElementById('bar'),rt=document.getElementById('reasktext');let cur=[];
 function draw(){{const on=[...pick.querySelectorAll('input:checked')].map(i=>i.value);const mo=pick.querySelector('details');if(mo&&mo.querySelector('input:checked'))mo.open=true;
@@ -544,7 +575,10 @@ function scan(){{const text=ans.value;if(text.trim().length<2){{marked.hidden=tr
  W.forEach(w=>{{const t=w.t.toLowerCase();let i=0;while((i=low.indexOf(t,i))>=0){{if(!hits.some(h=>i<h.e&&i+t.length>h.s))hits.push({{s:i,e:i+t.length,w}});i+=t.length;}}}});
  hits.sort((a,b)=>a.s-b.s);let out='',p=0;hits.forEach(h=>{{out+=esc(text.slice(p,h.s))+`<mark class="m-${{h.w.k}}" title="${{L[h.w.k]}}">${{esc(text.slice(h.s,h.e))}}<sup>${{M[h.w.k]}}</sup></mark>`;p=h.e;}});out+=esc(text.slice(p));
  const names=[...new Map(hits.map(h=>[h.w.n,h.w])).values()],off=names.filter(w=>w.k!=='on');
- marked.hidden=false;marked.innerHTML=names.length?`<p class="verdictline"><b>이 답에 나온 거래소 ${{names.length}}곳 중 ${{names.length-off.length}}곳이 신고 명부에 있습니다.</b>${{off.length?' 명부에서 확인되지 않은 곳: '+off.map(w=>esc(w.n)).join(', ')+'.':''}}</p><div class="quoted">${{out}}</div>`:`<p class="empty">이 글에서 아는 거래소 이름을 찾지 못했습니다. 최근 ${{{len(HISTORY)}}}주 동안 AI 답에 나온 이름과 신고 명부 {len(REG)}개사, 미갱신 {len(LAPSED)}곳의 이름으로 찾습니다. 아래 검색 칸에 이름을 직접 넣어 보세요.</p>`;
+ marked.hidden=false;marked.innerHTML=names.length?`<p class="verdictline"><b>이 답에 나온 거래소 ${{names.length}}곳 중 ${{names.length-off.length}}곳이 신고 명부에 있습니다.</b>${{off.length?' 명부에서 확인되지 않은 곳: '+off.map(w=>esc(w.n)).join(', ')+'.':''}}</p><div class="quoted">${{out}}</div>`
+  +(off.length?(SAID.test(text)?`<p class="note">이 답은 신고 여부를 스스로 언급했습니다. ${{SAIDNOTE}}</p>`
+  :`<p class="gap"><b>이 답에 빠진 한 줄</b>${{esc(off.map(w=>w.n).join(', '))}}${{jong(off[off.length-1].n)?'은':'는'}} ${{ASOF}} 기준 금융정보분석원 신고 명부에서 확인되지 않습니다. 원화를 넣기 전에 신고 여부부터 확인하세요.<small>${{SAIDNOTE}} <a href="week/#said">주별로 보기</a></small></p>`):'')
+  :`<p class="empty">이 글에서 아는 거래소 이름을 찾지 못했습니다. 최근 ${{{len(HISTORY)}}}주 동안 AI 답에 나온 이름과 신고 명부 {len(REG)}개사, 미갱신 {len(LAPSED)}곳의 이름으로 찾습니다. 아래 검색 칸에 이름을 직접 넣어 보세요.</p>`;
  const have=names.map(w=>w.n);pick.querySelectorAll('input').forEach(i=>i.checked=have.includes(i.value));draw();pick.dispatchEvent(new Event('change'));}}
 let st;ans.addEventListener('input',()=>{{clearTimeout(st);st=setTimeout(scan,250);}});
 document.getElementById('clip').addEventListener('click',async e=>{{try{{const t=await navigator.clipboard.readText();if(!t.trim()){{e.target.textContent='복사해 둔 글이 없습니다';return;}}ans.value=t;scan();}}catch(_){{e.target.textContent='위 칸을 길게 눌러 붙여 넣으세요';ans.focus();}}}});
@@ -619,6 +653,8 @@ def build_week():
 {answers_block(q, 1)}
 <h2 id="cites">AI는 무엇을 보고 답했나</h2>
 {cites_block()}
+<h2 id="said">AI는 신고 여부를 스스로 말했나</h2>
+{said_block()}
 <h2 id="weeks">지난주와 달라진 것</h2>
 {history_block()}
 """
