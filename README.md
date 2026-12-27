@@ -3,7 +3,7 @@
 AI가 추천한 코인 거래소가 금융정보분석원 신고 명부에 있는지 대조하는 휴대폰 웹 화면입니다.
 
 - 서비스: https://jland-93.github.io/before-deposit/
-- 시연 영상: https://youtu.be/WyHtUsU-ELM
+- 시연 영상: https://youtu.be/27F0WOSbWjg
 - GenRank.com 개발·영상 공모전 2027 개발 트랙 출품작입니다.
 
 ## 누가 언제 여는가
