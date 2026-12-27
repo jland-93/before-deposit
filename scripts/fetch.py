@@ -35,7 +35,7 @@ def get(path, **params):
 
 def collect():
     runs = get("/runs", weeks=4)["runs"]
-    done = sorted(r["week_start"] for r in runs if r["status"] == "completed" and r["scope"] == "national")
+    done = sorted({r["week_start"] for r in runs if r["status"] == "completed" and r["scope"] == "national"})
     if not done:
         raise FetchError("완료된 측정 주가 없습니다.")
     questions = get(f"/categories/{CATEGORY}/questions")

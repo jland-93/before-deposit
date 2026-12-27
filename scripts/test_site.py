@@ -59,6 +59,17 @@ class SiteTest(unittest.TestCase):
         week = (SITE / "week" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="said"', week)
         self.assertRegex(week, r"신고 여부를 스스로 말한 답은 \d+개였습니다")
+        rows = re.findall(r"<tr><th>([\d.]+ 주)</th><td>답 ", week)
+        self.assertEqual(len(rows), len(set(rows)))
+
+    def test_registry_service_name_is_matched_without_alias(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build", ROOT / "scripts/build.py")
+        build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build)
+        self.assertEqual(build.status("디지털엑스")["kind"], "on")
+        self.assertEqual(build.status("디지털 엑스")["reg"]["business_no"], build.status("코빗")["reg"]["business_no"])
+        self.assertEqual(build.status("바이낸스")["kind"], "off")
 
     def test_sitemap_lists_every_page(self):
         self.assertEqual((SITE / "sitemap.xml").read_text(encoding="utf-8").count("<loc>"), len(PAGES))

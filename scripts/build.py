@@ -19,6 +19,13 @@ latest = json.loads((ROOT / "data/genrank/latest.json").read_text(encoding="utf-
 WEEK = latest["week"]
 REG = {r["business_no"]: r for r in registry["registered"]}
 LAPSED = {r["service"] for r in registry["lapsed"]}
+
+
+def norm(name):
+    return name.replace(" ", "").replace("주식회사", "").lower()
+
+
+BY_NAME = {norm(r[k]): r for r in registry["registered"] for k in ("service", "corporation")}
 AS_OF = registry["as_of"]
 LABEL = {"on": "명부에 있음", "review": "확인 필요", "lapsed": "유효기간 만료", "off": "명부에 없음"}
 MARK = {"on": "●", "review": "◐", "lapsed": "◌", "off": "○"}
@@ -28,6 +35,9 @@ def status(name):
     a = aliases.get(name)
     if a and a["business_no"] in REG:
         return {"kind": "review" if a.get("needs_review") else "on", "reg": REG[a["business_no"]], "basis": a["basis"]}
+    same = BY_NAME.get(norm(name))
+    if same:
+        return {"kind": "on", "reg": same, "basis": f"명부 서비스명 또는 법인명 {same['service']}{josa(same['service'], ('과', '와'))} 같음"}
     if name in LAPSED:
         return {"kind": "lapsed", "reg": None, "basis": "명부 아래 미갱신 사업자 목록에 같은 이름이 있음"}
     return {"kind": "off", "reg": None, "basis": f"명부 {len(REG)}개사의 서비스명과 법인명에 같은 이름이 없음"}
@@ -134,8 +144,8 @@ def week_summary(week):
     return {"week": week, "total": total, "off": off, "names": names, "answers": answers, "said": said}
 
 
-HISTORY = [h for h in (week_summary(w) for w in sorted(latest.get("weeks", [WEEK]))) if h]
-CITES = [c for c in (cite_summary(w) for w in sorted(latest.get("weeks", [WEEK]))) if c]
+HISTORY = [h for h in (week_summary(w) for w in sorted(set(latest.get("weeks", [WEEK])))) if h]
+CITES = [c for c in (cite_summary(w) for w in sorted(set(latest.get("weeks", [WEEK])))) if c]
 STATUS_FILE = ROOT / "data/genrank/status.json"
 FETCH = json.loads(STATUS_FILE.read_text(encoding="utf-8")) if STATUS_FILE.exists() else {"ok": True}
 AGE = (datetime.date.today() - datetime.date.fromisoformat(WEEK)).days
